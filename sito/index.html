@@ -2,7 +2,6 @@
 <html lang="it" data-base="" data-page="home">
 <head>
 <meta charset="UTF-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motors Online — Auto usate comprate alla fonte, dal privato</title>
 <meta name="description" content="Portiamo in autosalone privati della tua zona che hanno urgenza di vendere l'auto, già scremati su qualità e prezzo. Niente provvigioni d'asta, niente trasporti, niente perizie di terzi. Esclusiva di zona.">
@@ -19,9 +18,7 @@
   <svg class="hero-grid"><rect width="100%" height="100%" fill="url(#pz)"/></svg>
 
   <div class="wrap hero-inner">
-    <div class="reveal in" style="display:flex;justify-content:center">
-      <span class="badge"><span class="dot"></span> Un solo autosalone per zona · dal 2022</span>
-    </div>
+    <img class="hero-mark reveal in" src="img/logo-hero.png" alt="Motors Online" width="1270" height="420">
 
     <h1 class="h-xl reveal" data-delay="80">
       Comprare bene è il lavoro più difficile del piazzale.
@@ -35,7 +32,7 @@
     </p>
 
     <div class="btn-row reveal" data-delay="220">
-      <a class="btn btn-primary btn-lg" href="pagine/candidati.html">Verifica se la tua zona è libera <svg><use href="#arrow"/></svg></a>
+      <a class="btn btn-primary btn-lg" href="#candidatura">Verifica se la tua zona è libera <svg><use href="#arrow"/></svg></a>
       <a class="btn btn-ghost btn-lg" href="#video">Guarda chi siamo · 30 sec</a>
     </div>
 
@@ -53,19 +50,20 @@
 
     <div class="hero-video reveal" id="video" data-delay="120">
       <div class="video-frame" data-video>
-        <video class="film" src="video/motors-online-30s.mp4" poster="video/poster.jpg"
-               preload="none" playsinline muted loop
+        <video class="film" src="video/motors-online-43s.mp4" poster="video/poster.jpg"
+               preload="none" playsinline
                width="1600" height="900" aria-label="Video istituzionale Motors Online"></video>
         <div class="veil"></div>
         <button class="play" aria-label="Riproduci il video"><svg><use href="#play"/></svg></button>
         <div class="label">
           <p><small>Video istituzionale</small>Chi c'è dietro Motors Online.</p>
-          <span class="dur">0:30</span>
+          <span class="dur">0:43</span>
         </div>
       </div>
       <p class="tool-note" style="margin-top:12px;text-align:center">
-        ▸ Montaggio da 30&nbsp;s con le riprese del Dealer Day di Verona alternate a blocchi grafici
-        in palette Motors Online. Manca solo la traccia musicale: la scegliamo insieme.
+        ▸ Montaggio da 43&nbsp;s: riprese vere del Dealer Day di Verona alternate a grafiche animate
+        in palette Motors Online, con musica. La traccia è provvisoria e si sostituisce in un attimo
+        con un brano Artlist scelto da voi.
       </p>
     </div>
   </div>
@@ -75,28 +73,40 @@
 <section class="logos">
   <div class="wrap">
     <p class="lbl">Alcuni degli autosaloni che fanno parte della rete</p>
-    <div class="marquee">
-      <div class="marquee-track">
-        <div class="logo-chip">Roma Car Trade</div>
-        <div class="logo-chip">Ice Car Srl</div>
-        <div class="logo-chip">Tecnoauto Service</div>
-        <div class="logo-chip">Autoshop Srl</div>
-        <div class="logo-chip">Biemmecar Srl</div>
-        <div class="logo-chip">Galdini Auto</div>
-        <div class="logo-chip">Supercar Bologna</div>
-        <div class="logo-chip">Fasan Motors</div>
-        <div class="logo-chip">Car Boutique</div>
-        <div class="logo-chip">Autocom</div>
-        <div class="logo-chip">Touring Car</div>
-        <div class="logo-chip">GM Motors</div>
-        <div class="logo-chip">Piolanti Auto</div>
-        <div class="logo-chip">Bertocco Automobili</div>
-        <div class="logo-chip">Caraholics Srl</div>
-      </div>
-    </div>
-    <p style="margin:22px 0 0;font-size:12px;color:var(--muted-2)">
-      ▸ Da sostituire con i loghi reali in SVG/PNG su fondo scuro — i nomi sono quelli della lista clienti.
-    </p>
+    <div class="marquee"><div class="marquee-track">
+        <div class="logo-chip"><img src="img/loghi/tecno.png" alt="Autosalone della rete" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/autoshop.png" alt="Auto Shop Srl" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/drivens.png" alt="Drivens" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/bm1978.png" alt="BM Auto — dal 1978" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/carprice.png" alt="CarPrice" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/noleggiora.png" alt="Noleggiora" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/supercar.png" alt="Supercar Bologna" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/galdini.png" alt="Galdini Auto" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/icecar.png" alt="Ice Car Automotive" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/fasan.png" alt="Fasan Motors" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/carboutique.png" alt="Car Boutique" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/autocom.png" alt="Autocom Riccione" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/touringcar.png" alt="Touring Car" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/gmmotors.png" alt="G.M. Motors Ostuni" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/opel.png" alt="Opel Multiservice Srl" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/piolanti.png" alt="Piolanti Auto" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/tecno.png" alt="Autosalone della rete" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/autoshop.png" alt="Auto Shop Srl" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/drivens.png" alt="Drivens" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/bm1978.png" alt="BM Auto — dal 1978" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/carprice.png" alt="CarPrice" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/noleggiora.png" alt="Noleggiora" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/supercar.png" alt="Supercar Bologna" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/galdini.png" alt="Galdini Auto" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/icecar.png" alt="Ice Car Automotive" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/fasan.png" alt="Fasan Motors" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/carboutique.png" alt="Car Boutique" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/autocom.png" alt="Autocom Riccione" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/touringcar.png" alt="Touring Car" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/gmmotors.png" alt="G.M. Motors Ostuni" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/opel.png" alt="Opel Multiservice Srl" loading="lazy"></div>
+        <div class="logo-chip"><img src="img/loghi/piolanti.png" alt="Piolanti Auto" loading="lazy"></div>
+    </div></div>
   </div>
 </section>
 
@@ -256,108 +266,144 @@
     </p>
 
     <div class="results">
-      <!-- 1 -->
-      <article class="result reveal">
-        <div class="shot"><svg class="pattern"><rect width="100%" height="100%" fill="url(#dt)"/></svg><span class="pill">Video</span><span class="pb"><svg><use href="#play"/></svg></span></div>
+      <a class="result reveal" href="https://www.youtube.com/watch?v=p6iBhzVno3g" target="_blank" rel="noopener">
+        <div class="shot">
+          <img src="img/interviste/falchi.jpg" alt="Intervista a Riccardo Falchi" loading="lazy" width="760" height="428">
+          <span class="pill">Video</span><span class="dur">25:59</span>
+          <span class="pb"><svg><use href="#play"/></svg></span>
+        </div>
         <div class="body">
           <p class="claim">17 auto acquistate e <em>52.137&thinsp;€ di utile</em>, lavorando in un paese di 12.000 anime.</p>
-          <div class="who"><b>Riccardo Falchi</b>Touring Car Srl — Arezzo</div>
+          <div class="who"><b>Riccardo Falchi</b>Touring Car Srl — Castiglion Fiorentino</div>
         </div>
-      </article>
-      <!-- 2 -->
-      <article class="result reveal" data-delay="60">
-        <div class="shot"><svg class="pattern"><rect width="100%" height="100%" fill="url(#dt)"/></svg><span class="pill">Video</span><span class="pb"><svg><use href="#play"/></svg></span></div>
+      </a>
+      <a class="result reveal" data-delay="60" href="https://www.youtube.com/watch?v=_PPxKfyOK_w" target="_blank" rel="noopener">
+        <div class="shot">
+          <img src="img/interviste/piolanti.jpg" alt="Intervista a Gian Maria Piolanti" loading="lazy" width="760" height="428">
+          <span class="pill">Video</span><span class="dur">20:10</span>
+          <span class="pb"><svg><use href="#play"/></svg></span>
+        </div>
         <div class="body">
           <p class="claim">«Ero scettico sulla società estera. Oggi margino anche <em>7.000&thinsp;€ su una singola macchina</em>.»</p>
-          <div class="who"><b>Gian Maria Piolanti</b>Piolanti Auto &amp; Truck — Forlì</div>
+          <div class="who"><b>Gian Maria Piolanti</b>Piolanti Auto — Forlì</div>
         </div>
-      </article>
-      <!-- 3 -->
-      <article class="result reveal" data-delay="120">
-        <div class="shot"><svg class="pattern"><rect width="100%" height="100%" fill="url(#dt)"/></svg><span class="pill">Video</span><span class="pb"><svg><use href="#play"/></svg></span></div>
+      </a>
+      <a class="result reveal" data-delay="120" href="https://www.youtube.com/watch?v=malDJWA51lg" target="_blank" rel="noopener">
+        <div class="shot">
+          <img src="img/interviste/galimberti.jpg" alt="Intervista a Stefano Galimberti" loading="lazy" width="760" height="428">
+          <span class="pill">Video</span><span class="dur">22:29</span>
+          <span class="pb"><svg><use href="#play"/></svg></span>
+        </div>
         <div class="body">
           <p class="claim"><em>21.300&thinsp;€ di utile</em> con 5 auto, nei primi 29 giorni di collaborazione.</p>
           <div class="who"><b>Stefano Galimberti</b>Tecnoauto Service Srl — Bergamo</div>
         </div>
-      </article>
-      <!-- 4 -->
-      <article class="result reveal">
-        <div class="shot"><svg class="pattern"><rect width="100%" height="100%" fill="url(#dt)"/></svg><span class="pill">Video</span><span class="pb"><svg><use href="#play"/></svg></span></div>
+      </a>
+      <a class="result reveal" href="https://www.youtube.com/watch?v=LNeJVNgyqNw" target="_blank" rel="noopener">
+        <div class="shot">
+          <img src="img/interviste/stillittano.jpg" alt="Intervista a Livio Stillittano" loading="lazy" width="760" height="428">
+          <span class="pill">Video</span><span class="dur">38:55</span>
+          <span class="pb"><svg><use href="#play"/></svg></span>
+        </div>
         <div class="body">
           <p class="claim"><em>+41.930&thinsp;€ di utile</em> grazie alle prime 9 auto acquistate con il sistema.</p>
-          <div class="who"><b>Livio Stillittano</b>Car Boutique — Muggiò</div>
+          <div class="who"><b>Livio Stillittano</b>Car Boutique — Monza</div>
         </div>
-      </article>
-      <!-- 5 -->
-      <article class="result reveal" data-delay="60">
-        <div class="shot"><svg class="pattern"><rect width="100%" height="100%" fill="url(#dt)"/></svg><span class="pill">Video</span><span class="pb"><svg><use href="#play"/></svg></span></div>
+      </a>
+      <a class="result reveal" data-delay="60" href="https://www.youtube.com/watch?v=g3bWCITvn_M" target="_blank" rel="noopener">
+        <div class="shot">
+          <img src="img/interviste/bonomi.jpg" alt="Intervista a Federico Bonomi" loading="lazy" width="760" height="428">
+          <span class="pill">Video</span><span class="dur">29:44</span>
+          <span class="pb"><svg><use href="#play"/></svg></span>
+        </div>
         <div class="body">
-          <p class="claim">«Tramite i canali classici facevo fatica a reperire la fascia di auto più richiesta. <em>Motors Online è stata la soluzione.</em>»</p>
+          <p class="claim">«Tramite i classici canali facevo fatica a reperire <em>la fascia di auto più richiesta</em>.»</p>
           <div class="who"><b>Federico Bonomi</b>Autocom — Riccione</div>
         </div>
-      </article>
-      <!-- 6 -->
-      <article class="result reveal" data-delay="120">
-        <div class="shot"><svg class="pattern"><rect width="100%" height="100%" fill="url(#dt)"/></svg><span class="pill">Video</span><span class="pb"><svg><use href="#play"/></svg></span></div>
+      </a>
+      <a class="result reveal" data-delay="120" href="https://www.youtube.com/watch?v=NzBcCGa7fh4" target="_blank" rel="noopener">
+        <div class="shot">
+          <img src="img/interviste/mannino.jpg" alt="Intervista a Patrizio Mannino" loading="lazy" width="760" height="428">
+          <span class="pill">Video</span><span class="dur">9:23</span>
+          <span class="pb"><svg><use href="#play"/></svg></span>
+        </div>
         <div class="body">
-          <p class="claim"><em>+33.000&thinsp;€ di utile</em> con 11 auto acquistate nei primi 3 mesi.</p>
+          <p class="claim"><em>33.000&thinsp;€ di utile</em> con 11 auto acquistate nei primi 3 mesi.</p>
           <div class="who"><b>Patrizio Mannino</b>Roma Car Trade — Roma</div>
         </div>
-      </article>
-      <!-- 7 -->
-      <article class="result reveal">
-        <div class="shot"><svg class="pattern"><rect width="100%" height="100%" fill="url(#dt)"/></svg><span class="pill">Video</span><span class="pb"><svg><use href="#play"/></svg></span></div>
+      </a>
+      <a class="result reveal" href="https://www.youtube.com/watch?v=571urW3JamE" target="_blank" rel="noopener">
+        <div class="shot">
+          <img src="img/interviste/minonni.jpg" alt="Intervista a Giuseppe Minonni" loading="lazy" width="760" height="428">
+          <span class="pill">Video</span><span class="dur">18:17</span>
+          <span class="pb"><svg><use href="#play"/></svg></span>
+        </div>
         <div class="body">
           <p class="claim">Autosalone del Sud aperto dal 1978: <em>19 auto nei primi 79 giorni</em>.</p>
           <div class="who"><b>Giuseppe Minonni</b>Biemmecar Srl — Augusta</div>
         </div>
-      </article>
-      <!-- 8 -->
-      <article class="result reveal" data-delay="60">
-        <div class="shot"><svg class="pattern"><rect width="100%" height="100%" fill="url(#dt)"/></svg><span class="pill">Video</span><span class="pb"><svg><use href="#play"/></svg></span></div>
+      </a>
+      <a class="result reveal" data-delay="60" href="https://www.youtube.com/watch?v=T_GuDflfo80" target="_blank" rel="noopener">
+        <div class="shot">
+          <img src="img/interviste/amoruso.jpg" alt="Intervista a Nicholas Amoruso" loading="lazy" width="760" height="428">
+          <span class="pill">Video</span><span class="dur">24:44</span>
+          <span class="pb"><svg><use href="#play"/></svg></span>
+        </div>
         <div class="body">
           <p class="claim">«<em>Arrivano così tanti affari</em> che a un certo punto ho dovuto stoppare il servizio.»</p>
           <div class="who"><b>Nicholas Amoruso</b>Autoshop Srl — Varese</div>
         </div>
-      </article>
-      <!-- 9 -->
-      <article class="result reveal" data-delay="120">
-        <div class="shot"><svg class="pattern"><rect width="100%" height="100%" fill="url(#dt)"/></svg><span class="pill">Video</span><span class="pb"><svg><use href="#play"/></svg></span></div>
+      </a>
+      <a class="result reveal" data-delay="120" href="https://www.youtube.com/watch?v=G9l_LIk8uvw" target="_blank" rel="noopener">
+        <div class="shot">
+          <img src="img/interviste/poli.jpg" alt="Intervista a Luca Poli" loading="lazy" width="760" height="428">
+          <span class="pill">Video</span><span class="dur">19:58</span>
+          <span class="pb"><svg><use href="#play"/></svg></span>
+        </div>
         <div class="body">
           <p class="claim"><em>21 auto in 86 giorni</em>, rivendute tutte entro 7 giorni dall'acquisto.</p>
           <div class="who"><b>Luca Poli</b>Drivens — Cagliari</div>
         </div>
-      </article>
-      <!-- 10 -->
-      <article class="result reveal">
-        <div class="shot"><svg class="pattern"><rect width="100%" height="100%" fill="url(#dt)"/></svg><span class="pill">Video</span><span class="pb"><svg><use href="#play"/></svg></span></div>
-        <div class="body">
-          <p class="claim">«Facevo fatica a reperire utilitarie. Questo è l'unico canale che mi ha permesso di <em>comprare le economiche a buon prezzo</em>.»</p>
-          <div class="who"><b>Samuele Bertocco</b>Bertocco Automobili dal 1995 — Vicenza</div>
+      </a>
+      <a class="result reveal" href="https://www.youtube.com/watch?v=oRplYplwYw0" target="_blank" rel="noopener">
+        <div class="shot">
+          <img src="img/interviste/bertocco.jpg" alt="Intervista a Samuele Bertocco" loading="lazy" width="760" height="428">
+          <span class="pill">Video</span><span class="dur">18:16</span>
+          <span class="pb"><svg><use href="#play"/></svg></span>
         </div>
-      </article>
-      <!-- 11 -->
-      <article class="result reveal" data-delay="60">
-        <div class="shot"><svg class="pattern"><rect width="100%" height="100%" fill="url(#dt)"/></svg><span class="pill">Video</span><span class="pb"><svg><use href="#play"/></svg></span></div>
         <div class="body">
-          <p class="claim">«Con le aste avevo <em>margini bassi e tempi di rotazione altissimi</em>. Motors Online è stata la soluzione.»</p>
+          <p class="claim">«Questo è l'unico canale che mi ha permesso di <em>comprare le utilitarie a buon prezzo</em>.»</p>
+          <div class="who"><b>Samuele Bertocco</b>Bertocco Automobili — Vicenza</div>
+        </div>
+      </a>
+      <a class="result reveal" data-delay="60" href="https://www.youtube.com/watch?v=9MnYfhlwIoM" target="_blank" rel="noopener">
+        <div class="shot">
+          <img src="img/interviste/scarabelli.jpg" alt="Intervista a Stefano Scarabelli" loading="lazy" width="760" height="428">
+          <span class="pill">Video</span><span class="dur">19:59</span>
+          <span class="pb"><svg><use href="#play"/></svg></span>
+        </div>
+        <div class="body">
+          <p class="claim">«Con le aste avevo <em>margini bassi e tempi di rotazione elevati</em>. Motors Online è stata la soluzione.»</p>
           <div class="who"><b>Stefano Scarabelli</b>Supercar — Bologna</div>
         </div>
-      </article>
-      <!-- 12 -->
-      <article class="result reveal" data-delay="120">
-        <div class="shot"><svg class="pattern"><rect width="100%" height="100%" fill="url(#dt)"/></svg><span class="pill">Video</span><span class="pb"><svg><use href="#play"/></svg></span></div>
-        <div class="body">
-          <p class="claim">«Oltre <em>20.000&thinsp;€ di profitto mensile aggiuntivo</em> da quando collaboro con Motors Online.»</p>
-          <div class="who"><b>Giovanni</b>Responsabile usato, 2nd Chance Srl — Roma</div>
+      </a>
+      <a class="result reveal" data-delay="120" href="https://www.youtube.com/watch?v=opbwQkEbFKQ" target="_blank" rel="noopener">
+        <div class="shot">
+          <img src="img/interviste/galdini.jpg" alt="Intervista a Galdini Auto" loading="lazy" width="760" height="428">
+          <span class="pill">Video</span><span class="dur">35:22</span>
+          <span class="pb"><svg><use href="#play"/></svg></span>
         </div>
-      </article>
+        <div class="body">
+          <p class="claim">«Inizialmente sembrava <em>troppo bello per essere vero</em>, ma poi mi sono ricreduto.»</p>
+          <div class="who"><b>Galdini Auto</b>Concessionaria della rete — da oltre 40 anni</div>
+        </div>
+      </a>
     </div>
 
     <div class="center" style="margin-top:38px">
       <a class="btn btn-ghost" href="pagine/stampa-eventi.html#interviste">Vedi tutte le 24 interviste <svg><use href="#arrow"/></svg></a>
       <p class="tool-head tool-note" style="margin-top:14px">
-        ▸ Testimonianze reali già pubbliche sul sito attuale. Ogni card aspetta il file video corrispondente.
+        ▸ Le copertine e i link portano alle interviste integrali già pubblicate sul canale YouTube di Motors Online.
       </p>
     </div>
 
@@ -366,19 +412,30 @@
       <p class="eyebrow">Recensioni verificate</p>
       <h2 class="h-md" style="margin-bottom:26px">Quello che scrivono su Trustpilot.</h2>
       <div class="tp-head">
-        <div class="tp-stars">
-          <i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i>
-        </div>
+        <div class="tp-stars"><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i></div>
         <strong style="font-size:15px">Trustpilot</strong>
-        <span class="dim" style="font-size:14px">valutazione e numero di recensioni da inserire</span>
+        <span class="dim" style="font-size:14px"><b style="color:var(--text)">4,7 su 5</b> · 48 recensioni · il 92&thinsp;% a cinque stelle</span>
+        <a class="btn btn-ghost btn-sm" style="margin-left:auto" href="https://it.trustpilot.com/review/motorsonlinemarketing.it" target="_blank" rel="noopener">Apri il profilo <svg><use href="#arrow"/></svg></a>
       </div>
       <div class="grid g-3">
-        <div class="slot" style="min-height:170px"><span>Recensione Trustpilot reale — testo, nome, data</span></div>
-        <div class="slot" style="min-height:170px"><span>Recensione Trustpilot reale — testo, nome, data</span></div>
-        <div class="slot" style="min-height:170px"><span>Recensione Trustpilot reale — testo, nome, data</span></div>
+        <div class="tp-card">
+          <div class="tp-stars"><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i></div>
+          <p>«Ho iniziato da 30 giorni la mia esperienza con Motors Online e devo dire essere un servizio eccellente!! Molto bravi su tutte le linee! Complimenti e avanti così ragazzi!!»</p>
+          <div class="tp-who"><b>Matteo Ferraglio</b>23 dicembre 2026</div>
+        </div>
+        <div class="tp-card">
+          <div class="tp-stars"><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i></div>
+          <p>«Azienda seria, il servizio funziona benissimo, i ragazzi sono tutti molto disponibili e fanno un gran lavoro per gestire tutti i potenziali clienti. Servizio raccomandato!!!»</p>
+          <div class="tp-who"><b>Riccardo Falchi</b>7 maggio 2026</div>
+        </div>
+        <div class="tp-card">
+          <div class="tp-stars"><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i><i><svg><use href="#star"/></svg></i></div>
+          <p>«Sono stato assistito in modo molto professionale ed educato. Volevo ringraziare soprattutto Manuel di Motors Online e Davide di Maccio Auto, per la loro disponibilità e professionalità.»</p>
+          <div class="tp-who"><b>Massimo Damonte</b>16 dicembre 2026</div>
+        </div>
       </div>
       <p class="tool-note" style="margin-top:14px">
-        ▸ Lasciate vuote di proposito: le recensioni si copiano dalla pagina Trustpilot reale, non si scrivono.
+        ▸ Recensioni copiate dal profilo Trustpilot reale (A&amp;S Agency, il profilo verificato di Motors Online).
       </p>
     </div>
   </div>
@@ -391,19 +448,18 @@
     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
       <div>
         <p class="eyebrow reveal">Dove ci avete visti</p>
-        <h2 class="h-md reveal" data-delay="60">Non siamo gli ultimi arrivati.</h2>
+        <h2 class="h-md reveal" data-delay="60">Eventi e partecipazioni.</h2>
       </div>
       <a class="btn btn-ghost reveal" data-delay="100" href="pagine/stampa-eventi.html">Stampa ed eventi <svg><use href="#arrow"/></svg></a>
     </div>
     <div class="grid g-4 reveal" data-delay="120" style="margin-top:34px">
-      <div class="slot" style="aspect-ratio:4/3"><span>Dealer Day — foto 1</span></div>
-      <div class="slot" style="aspect-ratio:4/3"><span>Dealer Day — foto 2</span></div>
-      <div class="slot" style="aspect-ratio:4/3"><span>Dealer Day — stand</span></div>
-      <div class="slot" style="aspect-ratio:4/3"><span>Meet-up aziendale</span></div>
+      <figure class="shotfig"><img src="img/eventi/palco-sala.jpg" alt="Motors Online sul palco del Dealer Day di Verona" loading="lazy"><figcaption>Dealer Day — sul palco</figcaption></figure>
+      <figure class="shotfig"><img src="img/eventi/stand-1.jpg" alt="Lo stand Motors Online al Dealer Day" loading="lazy"><figcaption>Dealer Day — lo stand</figcaption></figure>
+      <figure class="shotfig"><img src="img/eventi/fiera-1.jpg" alt="Il team Motors Online in fiera" loading="lazy"><figcaption>Dealer Day — in fiera</figcaption></figure>
+      <figure class="shotfig"><img src="img/eventi/stand-2.jpg" alt="Incontri allo stand Motors Online" loading="lazy"><figcaption>Dealer Day — incontri</figcaption></figure>
     </div>
     <p class="tool-note" style="margin-top:20px">
-      ▸ Qui vanno le foto vere del Dealer Day e del meet-up, già su Drive: sono momenti reali e non si
-      sostituiscono con immagini costruite.
+      ▸ Foto reali del Dealer Day di Verona. Altre partecipazioni e la rassegna stampa stanno nella pagina dedicata.
     </p>
   </div>
 </section>
@@ -504,23 +560,86 @@
   </div>
 </section>
 
-<!-- ============ CTA FINALE ============ -->
-<section class="sec">
+<!-- ============ MODULO FINALE ============ -->
+<section class="sec" id="candidatura">
   <div class="wrap">
     <div class="final reveal">
       <img class="bg" src="img/passaggio-chiavi.jpg" alt="" aria-hidden="true" loading="lazy">
       <svg class="dots"><rect width="100%" height="100%" fill="url(#dt)"/></svg>
       <p class="eyebrow center" style="justify-content:center">Esclusiva di zona</p>
-      <h2 class="h-lg">Vuoi ottenere anche tu questi risultati?</h2>
+      <h2 class="h-lg">Verifica se la tua zona è ancora libera.</h2>
       <p class="lead">
-        Dai il via a Motors Online e inizia ad acquistare auto alle migliori condizioni di mercato.
-        Due minuti per capire se la tua zona è ancora libera — e se non fa per te, te lo diciamo noi.
+        Due minuti. Ti diciamo subito se nel tuo raggio d'azione c'è già un autosalone della rete
+        e, se non fa per te, te lo diciamo noi.
       </p>
-      <div class="btn-row">
-        <a class="btn btn-primary btn-lg" href="pagine/candidati.html">Candidati gratis <svg><use href="#arrow"/></svg></a>
-        <a class="btn btn-ghost btn-lg" href="pagine/strumenti.html">Prima prova i nostri strumenti</a>
-      </div>
+
+      <form class="applyform" id="applyform" novalidate>
+        <div class="row2">
+          <div class="field">
+            <label for="f-nome">Nome e cognome</label>
+            <input id="f-nome" name="nome" type="text" autocomplete="name" placeholder="Mario Rossi" required>
+          </div>
+          <div class="field">
+            <label for="f-az">Autosalone</label>
+            <input id="f-az" name="azienda" type="text" autocomplete="organization" placeholder="Rossi Auto Srl" required>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="f-citta">Città e provincia</label>
+            <input id="f-citta" name="citta" type="text" placeholder="Monza (MB)" required>
+          </div>
+          <div class="field">
+            <label for="f-tel">Telefono</label>
+            <input id="f-tel" name="telefono" type="tel" autocomplete="tel" placeholder="333 1234567" required>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="f-mail">Email</label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="mario@rossiauto.it" required>
+          </div>
+          <div class="field">
+            <label for="f-vol">Auto usate acquistate al mese</label>
+            <select id="f-vol" name="volume" required>
+              <option value="">Scegli…</option>
+              <option>Meno di 5</option>
+              <option>Da 5 a 10</option>
+              <option>Da 11 a 20</option>
+              <option>Da 21 a 40</option>
+              <option>Oltre 40</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-canali">Da dove compri oggi <span class="hint">il canale principale</span></label>
+          <select id="f-canali" name="canali" required>
+            <option value="">Scegli…</option>
+            <option>Aste online</option>
+            <option>Società di noleggio e flotte</option>
+            <option>Permute dei miei clienti</option>
+            <option>Privati trovati da me (portali, passaparola)</option>
+            <option>Altri commercianti</option>
+            <option>Un mix di questi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-note">Qualcosa che dovremmo sapere <span class="hint">facoltativo</span></label>
+          <textarea id="f-note" name="note" rows="3" placeholder="Es. compro soprattutto utilitarie sotto i 10.000 €, mi serve rotazione veloce."></textarea>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="privacy" required>
+          <span>Ho letto l'informativa privacy e acconsento a essere ricontattato da Motors Online.</span>
+        </label>
+        <button class="btn btn-primary btn-lg" type="submit">Verifica la mia zona <svg><use href="#arrow"/></svg></button>
+        <p class="formnote" id="formnote" role="status"></p>
+      </form>
     </div>
+
+    <p class="tool-note center" style="margin-top:20px">
+      ▸ Modulo funzionante lato pagina ma non collegato: in produzione scrive nel gestionale
+      e fa partire la notifica al reparto setting. Qui non parte nulla.
+    </p>
   </div>
 </section>
 

@@ -207,3 +207,33 @@ document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date
   frame.setAttribute('tabindex','0');
   frame.setAttribute('role','button');
 })();
+
+
+/* ===================== MODULO DI CANDIDATURA (demo) ===================== */
+(function(){
+  const f = document.getElementById('applyform');
+  if(!f) return;
+  const note = document.getElementById('formnote');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const campi = [...f.querySelectorAll('[required]')];
+    let primoKo = null;
+    campi.forEach(c => {
+      const vuoto = c.type === 'checkbox' ? !c.checked : !c.value.trim();
+      const mailKo = c.type === 'email' && c.value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(c.value.trim());
+      const ko = vuoto || mailKo;
+      c.classList.toggle('invalid', ko);
+      if (ko && !primoKo) primoKo = c;
+    });
+    if (primoKo){
+      note.className = 'formnote ko';
+      note.textContent = 'Manca ancora qualcosa: controlla i campi segnati in rosso.';
+      primoKo.focus();
+      return;
+    }
+    note.className = 'formnote ok';
+    note.textContent = 'Richiesta registrata. In produzione finisce nel gestionale e il reparto setting richiama entro 24 ore lavorative. In questa anteprima non parte nulla.';
+    f.querySelector('button[type=submit]').disabled = true;
+  });
+  f.addEventListener('input', e => e.target.classList.remove('invalid'));
+})();

@@ -26,12 +26,7 @@ const DEFS = `
   <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.6 7 .7-5.2 4.8 1.5 7-6.3-3.6L5.7 21l1.5-7L2 9.3l7-.7z"/></symbol>
 </defs></svg>`;
 
-const LOGO = `
-<svg class="mark" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="11" fill="#E01A2B"/>
-  <path d="M9 27.5 13 12.5h4.3L20 21l2.7-8.5H27l4 15h-4.2l-2-8.4-2.6 8.4h-4.4l-2.6-8.4-2 8.4z" fill="#fff"/>
-</svg>
-<span class="word">MOTORS ONLINE<small>AUTOMOTIVE</small></span>`;
+const LOGO = `<img class="mark" src="${BASE}img/logo-nav.png" alt="Motors Online" width="484" height="160">`;
 
 const LINKS = [
   ['Come compri oggi', BASE + 'index.html#casistiche', 'casistiche'],
