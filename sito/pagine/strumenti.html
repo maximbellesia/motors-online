@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="it" data-base="../" data-page="strumenti">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strumenti gratuiti per autosaloni — Motors Online</title>
+<meta name="description" content="Quattro calcolatori gratuiti per chi compra auto usate: margine reale per canale, prezzo massimo di ritiro, costo della giacenza e costo annuo dei canali B2B.">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/sito.css">
+</head>
+<body>
+<main>
+
+<section class="page-hero with-photo">
+  <img class="bg" src="../img/piazzale-dallalto.jpg" alt="" aria-hidden="true">
+  <div class="wrap">
+    <p class="eyebrow reveal in">Strumenti gratuiti</p>
+    <h1 class="h-lg reveal in">Quattro conti che <span class="accent">quasi nessuno fa</span><br>prima di comprare un'auto.</h1>
+    <p class="lead reveal in">
+      Nessuna registrazione, nessun download. Metti i tuoi numeri e vedi cosa resta davvero
+      su ogni auto, quanto puoi offrire a un privato, quanto ti costa un'auto ferma in piazzale
+      e quanto ti pesa, in un anno, comprare dai canali invece che in sede.
+    </p>
+    <div class="btn-row reveal in" style="margin-top:30px">
+      <a class="btn btn-ghost" href="#margine">Margine reale</a>
+      <a class="btn btn-ghost" href="#ritiro">Prezzo massimo di ritiro</a>
+      <a class="btn btn-ghost" href="#giacenza">Costo della giacenza</a>
+      <a class="btn btn-ghost" href="#canali">Canali o privato</a>
+    </div>
+  </div>
+</section>
+
+<!-- =============== 1. MARGINE =============== -->
+<section class="sec-tight" id="margine">
+  <div class="wrap">
+    <div class="tool reveal">
+      <header>
+        <p class="eyebrow" style="margin-bottom:12px">Strumento 01</p>
+        <h2>Quanto ti resta davvero su quest'auto</h2>
+        <p>Il margine lordo è quello che si dice al bar. Qui ci metti dentro provvigione del canale,
+        trasporto, ricondizionamento, IVA a margine e il costo dei soldi fermi: quello che esce
+        è il numero che conta.</p>
+      </header>
+      <div class="tool-body">
+        <div class="tool-in">
+          <div class="field">
+            <label>Da dove compri quest'auto</label>
+            <select id="m-canale">
+              <option value="0">Privato in sede (Motors Online)</option>
+              <option value="705">Asta Auto1 — 578 € + IVA</option>
+              <option value="505">ALD / Ayvens — 505 €</option>
+              <option value="450">BCA — 450 €</option>
+              <option value="400">Alphabet — 400 €</option>
+              <option value="381">Arval — 381 €</option>
+              <option value="350">Unipol — 350 €</option>
+              <option value="260">Leasys — 260 €</option>
+              <option value="195">ClickCar — 195 €</option>
+              <option value="-1">Altro canale / importazione</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Prezzo di acquisto <span class="hint">quanto paghi l'auto</span></label>
+            <div class="inputwrap euro"><span>€</span><input type="number" id="m-acq" value="9500" min="0" step="100"></div>
+          </div>
+          <div class="field">
+            <label>Provvigione del canale</label>
+            <div class="inputwrap euro"><span>€</span><input type="number" id="m-prov" value="0" min="0" step="10"></div>
+          </div>
+          <div class="field">
+            <label>Trasporto <span class="hint">0 se l'auto è già in zona</span></label>
+            <div class="inputwrap euro"><span>€</span><input type="number" id="m-trasp" value="0" min="0" step="50"></div>
+          </div>
+          <div class="field">
+            <label>Ricondizionamento <span class="hint">meccanica, carrozzeria, gomme, pulizia</span></label>
+            <div class="inputwrap euro"><span>€</span><input type="number" id="m-ric" value="600" min="0" step="50"></div>
+          </div>
+          <div class="field">
+            <label>Prezzo di rivendita previsto</label>
+            <div class="inputwrap euro"><span>€</span><input type="number" id="m-vend" value="12900" min="0" step="100"></div>
+          </div>
+          <div class="grid g-2" style="gap:16px">
+            <div class="field">
+              <label>Giorni di giacenza attesi</label>
+              <input type="number" id="m-gg" value="45" min="0" step="5">
+            </div>
+            <div class="field">
+              <label>Costo del denaro <span class="hint">annuo</span></label>
+              <div class="inputwrap"><input type="number" id="m-tasso" value="8" min="0" step="0.5" style="padding-right:30px"></div>
+            </div>
+          </div>
+          <label class="consent" style="font-size:13.5px;color:var(--text-2)">
+            <input type="checkbox" id="m-iva" checked>
+            Auto acquistata da un privato: si applica l'IVA a margine (22% sulla plusvalenza).
+          </label>
+        </div>
+
+        <div class="tool-out">
+          <div class="outrow"><span class="k">Costo totale dell'auto</span><span class="v" id="o-costo">—</span></div>
+          <div class="outrow"><span class="k">Margine lordo</span><span class="v" id="o-lordo">—</span></div>
+          <div class="outrow"><span class="k">IVA a margine</span><span class="v" id="o-iva">—</span></div>
+          <div class="outrow"><span class="k">Costo dei soldi fermi <span id="o-gg" class="dim"></span></span><span class="v" id="o-cap">—</span></div>
+          <div class="outrow big good" style="border-top:1px solid var(--line);margin-top:8px;padding-top:20px">
+            <span class="k">Margine netto</span><span class="v" id="o-netto">—</span>
+          </div>
+          <div class="outrow"><span class="k">Margine sul prezzo di vendita</span><span class="v" id="o-perc">—</span></div>
+          <div class="card-plain" id="o-conf" style="margin-top:12px;padding:20px;display:none">
+            <p style="margin:0;font-size:14px;color:var(--text-2);line-height:1.6">
+              Comprando la stessa auto <b style="color:#fff">dal privato, in sede</b>, senza provvigione
+              e senza trasporto, ti resterebbero <b class="accent" id="o-delta"></b> in più.
+            </p>
+          </div>
+          <p class="tool-note">Il costo del denaro è calcolato sul capitale impiegato (acquisto + ricondizionamento)
+          per i giorni di giacenza. Per i valori fiscali esatti fai riferimento al tuo commercialista.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== 2. PREZZO MASSIMO DI RITIRO =============== -->
+<section class="sec-tight" id="ritiro" style="background:var(--ink-2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="tool reveal">
+      <header>
+        <p class="eyebrow" style="margin-bottom:12px">Strumento 02</p>
+        <h2>Fino a quanto puoi offrire a quel privato</h2>
+        <p>Parti dal prezzo a cui la rivendi davvero e dal margine che vuoi portare a casa.
+        Il conto lo facciamo al contrario e ti diciamo la cifra massima da mettere sul tavolo,
+        prima di andare in perdita.</p>
+      </header>
+      <div class="tool-body">
+        <div class="tool-in">
+          <div class="field">
+            <label>Prezzo di rivendita realistico <span class="hint">non quello sognato</span></label>
+            <div class="inputwrap euro"><span>€</span><input type="number" id="r-vend" value="12900" min="0" step="100"></div>
+          </div>
+          <div class="field">
+            <label>Margine netto che vuoi fare</label>
+            <div class="inputwrap euro"><span>€</span><input type="number" id="r-marg" value="1800" min="0" step="100"></div>
+          </div>
+          <div class="field">
+            <label>Ricondizionamento previsto</label>
+            <div class="inputwrap euro"><span>€</span><input type="number" id="r-ric" value="600" min="0" step="50"></div>
+          </div>
+          <div class="field">
+            <label>Costi fissi imputati a quest'auto <span class="hint">piazzale, personale, assicurazione</span></label>
+            <div class="inputwrap euro"><span>€</span><input type="number" id="r-fix" value="350" min="0" step="50"></div>
+          </div>
+          <div class="grid g-2" style="gap:16px">
+            <div class="field">
+              <label>Giorni di giacenza attesi</label>
+              <input type="number" id="r-gg" value="45" min="0" step="5">
+            </div>
+            <div class="field">
+              <label>Costo del denaro <span class="hint">annuo</span></label>
+              <input type="number" id="r-tasso" value="8" min="0" step="0.5">
+            </div>
+          </div>
+          <label class="consent" style="font-size:13.5px;color:var(--text-2)">
+            <input type="checkbox" id="r-iva" checked>
+            Acquisto da privato con IVA a margine.
+          </label>
+        </div>
+        <div class="tool-out">
+          <div class="outrow big" style="border-bottom:1px solid var(--line);padding-bottom:20px">
+            <span class="k">Prezzo massimo di ritiro</span><span class="v accent" id="r-out">—</span>
+          </div>
+          <div class="outrow"><span class="k">Capitale che immobilizzi</span><span class="v" id="r-cap">—</span></div>
+          <div class="outrow"><span class="k">IVA a margine stimata</span><span class="v" id="r-ivaout">—</span></div>
+          <div class="outrow"><span class="k">Costo dei soldi fermi</span><span class="v" id="r-costogg">—</span></div>
+          <div class="outrow"><span class="k">Margine sul prezzo di vendita</span><span class="v" id="r-perc">—</span></div>
+          <div class="card-plain" style="margin-top:12px;padding:20px">
+            <p style="margin:0;font-size:14px;color:var(--text-2);line-height:1.6" id="r-msg"></p>
+          </div>
+          <p class="tool-note">Se il numero esce basso, non è lo strumento a essere pessimista:
+          sono i costi del canale che stai usando.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== 3. GIACENZA =============== -->
+<section class="sec-tight" id="giacenza">
+  <div class="wrap">
+    <div class="tool reveal">
+      <header>
+        <p class="eyebrow" style="margin-bottom:12px">Strumento 03</p>
+        <h2>Quanto ti costa il piazzale fermo</h2>
+        <p>La rotazione è il numero che l'82% dei dealer italiani dice di seguire più di tutti.
+        Qui vedi in euro cosa succede al tuo conto economico se la giacenza media
+        scende di dieci o venti giorni.</p>
+      </header>
+      <div class="tool-body">
+        <div class="tool-in">
+          <div class="field">
+            <label>Auto mediamente in stock</label>
+            <input type="number" id="g-n" value="25" min="1" step="1">
+          </div>
+          <div class="field">
+            <label>Valore medio di un'auto a stock</label>
+            <div class="inputwrap euro"><span>€</span><input type="number" id="g-val" value="11000" min="0" step="500"></div>
+          </div>
+          <div class="field">
+            <label>Giorni medi di giacenza</label>
+            <input type="number" id="g-gg" value="62" min="1" step="1">
+          </div>
+          <div class="field">
+            <label>Costo del denaro <span class="hint">annuo</span></label>
+            <input type="number" id="g-tasso" value="8" min="0" step="0.5">
+          </div>
+          <div class="field">
+            <label>Costi di piazzale per auto <span class="hint">al mese: spazio, assicurazione, pulizia</span></label>
+            <div class="inputwrap euro"><span>€</span><input type="number" id="g-fix" value="45" min="0" step="5"></div>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="outrow"><span class="k">Capitale immobilizzato</span><span class="v" id="g-cap">—</span></div>
+          <div class="outrow"><span class="k">Rotazione del parco</span><span class="v" id="g-rot">—</span></div>
+          <div class="outrow"><span class="k">Auto vendute all'anno (stimate)</span><span class="v" id="g-vend">—</span></div>
+          <div class="outrow big bad" style="border-top:1px solid var(--line);margin-top:8px;padding-top:20px">
+            <span class="k">Costo annuo della giacenza</span><span class="v" id="g-costo">—</span>
+          </div>
+          <div class="outrow"><span class="k">… e quanto fa per ogni auto</span><span class="v" id="g-perauto">—</span></div>
+          <div class="card-plain" style="margin-top:12px;padding:20px">
+            <p style="margin:0;font-size:14px;color:var(--text-2);line-height:1.6" id="g-msg"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== 4. CANALI vs PRIVATO =============== -->
+<section class="sec-tight" id="canali" style="background:var(--ink-2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="tool reveal">
+      <header>
+        <p class="eyebrow" style="margin-bottom:12px">Strumento 04</p>
+        <h2>Quanto ti costa davvero comprare dai canali</h2>
+        <p>Provvigione, trasporto e ore di lavoro non finiscono sulla singola auto: finiscono
+        sull'anno. Qui vedi quanto pesa il tuo mix di acquisto e, soprattutto, fino a quanto
+        puoi spendere per avere un privato che entra in sede e restare comunque in pari.</p>
+      </header>
+      <div class="tool-body">
+        <div class="tool-in">
+          <div class="grid g-2" style="gap:16px">
+            <div class="field">
+              <label>Auto acquistate all'anno</label>
+              <input type="number" id="c-auto" value="120" min="1" step="5">
+            </div>
+            <div class="field">
+              <label>Quota comprata dai canali <span class="hint">%</span></label>
+              <input type="number" id="c-quota" value="75" min="0" max="100" step="5">
+            </div>
+          </div>
+          <div class="field">
+            <label>Canale che usi di più</label>
+            <select id="c-canale">
+              <option value="705">Asta Auto1 — 578 € + IVA</option>
+              <option value="505">ALD / Ayvens — 505 €</option>
+              <option value="450">BCA — 450 €</option>
+              <option value="400">Alphabet — 400 €</option>
+              <option value="381">Arval — 381 €</option>
+              <option value="350">Unipol — 350 €</option>
+              <option value="260">Leasys — 260 €</option>
+              <option value="195">ClickCar — 195 €</option>
+              <option value="-1">Altro canale / importazione</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Provvigione media per auto</label>
+            <div class="inputwrap euro"><span>€</span><input type="number" id="c-prov" value="705" min="0" step="10"></div>
+          </div>
+          <div class="field">
+            <label>Trasporto medio per auto</label>
+            <div class="inputwrap euro"><span>€</span><input type="number" id="c-trasp" value="350" min="0" step="50"></div>
+          </div>
+          <div class="grid g-2" style="gap:16px">
+            <div class="field">
+              <label>Ore di lavoro per auto <span class="hint">ricerca, aste, pratiche</span></label>
+              <input type="number" id="c-ore" value="2.5" min="0" step="0.5">
+            </div>
+            <div class="field">
+              <label>Costo orario interno</label>
+              <div class="inputwrap euro"><span>€</span><input type="number" id="c-oracosto" value="32" min="0" step="1"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Differenza sul prezzo dell'auto <span class="hint">positivo se dal privato la paghi di più</span></label>
+            <div class="inputwrap euro"><span>€</span><input type="number" id="c-scarto" value="0" step="100"></div>
+          </div>
+          <div class="grid g-2" style="gap:16px">
+            <div class="field">
+              <label>Privati da valutare per comprarne una</label>
+              <input type="number" id="c-tasso" value="3" min="1" step="1">
+            </div>
+            <div class="field">
+              <label>Margine netto medio per auto</label>
+              <div class="inputwrap euro"><span>€</span><input type="number" id="c-marg" value="1800" min="0" step="100"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-out">
+          <div class="outrow"><span class="k">Auto comprate dai canali <span id="c-nn" class="dim"></span></span><span class="v" id="c-n">—</span></div>
+          <div class="outrow"><span class="k">Costo del canale, per auto</span><span class="v" id="c-perauto">—</span></div>
+          <div class="outrow bad big" style="border-top:1px solid var(--line);margin-top:8px;padding-top:20px">
+            <span class="k">Quanto ti costa all'anno</span><span class="v" id="c-anno">—</span>
+          </div>
+          <div class="outrow"><span class="k">Vale il margine netto di</span><span class="v" id="c-equiv" style="white-space:nowrap">—</span></div>
+          <div class="outrow good big" style="border-top:1px solid var(--line);margin-top:8px;padding-top:20px">
+            <span class="k">Tetto per ogni privato in sede</span><span class="v accent" id="c-break" style="white-space:nowrap">—</span>
+          </div>
+          <div class="card-plain" style="margin-top:12px;padding:20px">
+            <p style="margin:0;font-size:14px;color:var(--text-2);line-height:1.6" id="c-msg"></p>
+          </div>
+          <p class="tool-note">Il tetto per contatto tiene conto del fatto che non tutti i privati
+          che valuti ti vendono l'auto: è già diviso per quanti ne devi vedere per comprarne una.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== LEAD MAGNET =============== -->
+<section class="sec-tight">
+  <div class="wrap">
+    <div class="grid" style="grid-template-columns:1.25fr 1fr;gap:24px" id="lm-grid">
+      <div class="card reveal">
+        <p class="eyebrow">Ti mandiamo il foglio</p>
+        <h2 class="h-sm" style="margin-bottom:12px">Gli stessi conti, in un file che resta tuo.</h2>
+        <p class="dim" style="margin:0 0 24px;font-size:15px">
+          Il foglio di calcolo con margine per canale, prezzo massimo di ritiro e giacenza media,
+          già impostato. Lo compili con i tuoi numeri e te lo tieni.
+        </p>
+        <form id="lm-form" class="grid g-2" style="gap:14px">
+          <div class="field"><label>Nome e cognome</label><input type="text" id="lm-nome" required></div>
+          <div class="field"><label>Nome dell'autosalone</label><input type="text" id="lm-az" required></div>
+          <div class="field"><label>Email</label><input type="email" id="lm-mail" required></div>
+          <div class="field"><label>Telefono</label><input type="tel" id="lm-tel" required></div>
+          <div style="grid-column:1/-1">
+            <label class="consent">
+              <input type="checkbox" required>
+              Acconsento al trattamento dei dati per essere ricontattato da Motors Online (privacy policy).
+            </label>
+          </div>
+          <div style="grid-column:1/-1">
+            <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">
+              Mandami il foglio di calcolo <svg><use href="#arrow"/></svg>
+            </button>
+          </div>
+        </form>
+        <p class="tool-note" style="margin-top:14px">
+          ▸ In produzione: il contatto entra nel CRM (pipeline «Lead magnet») e in Aweber con il tag
+          <code>strumenti-gratuiti</code>. Qui il form è simulato.
+        </p>
+      </div>
+
+      <div class="sidebox reveal" data-delay="80">
+        <h3>Cosa c'è dentro</h3>
+        <ul>
+          <li><svg><use href="#check"/></svg> Margine reale per canale, con le provvigioni già inserite</li>
+          <li><svg><use href="#check"/></svg> Prezzo massimo di ritiro con IVA a margine</li>
+          <li><svg><use href="#check"/></svg> Giacenza media e rotazione del parco</li>
+          <li><svg><use href="#check"/></svg> Scheda per confrontare due canali sullo stesso affare</li>
+        </ul>
+        <div class="hr" style="margin:24px 0"></div>
+        <p class="dim" style="margin:0;font-size:14px">
+          Se dopo aver fatto i conti ti accorgi che il problema è da dove compri, parliamone:
+          la call conoscitiva è gratuita e dura venti minuti.
+        </p>
+        <a class="btn btn-ghost" href="candidati.html" style="margin-top:18px">Verifica la tua zona <svg><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="../js/shell.js"></script>
+<script src="../js/strumenti.js"></script>
+<script src="../js/sito.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="it" data-base="../" data-page="candidati">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifica l'esclusiva della tua zona — Motors Online</title>
+<meta name="description" content="Due minuti di domande per capire se la zona del tuo autosalone è ancora libera e se Motors Online fa per te.">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/sito.css">
+</head>
+<body>
+<main>
+
+<section class="page-hero with-photo" style="padding-bottom:0">
+  <img class="bg" src="../img/passaggio-chiavi.jpg" alt="" aria-hidden="true">
+  <div class="wrap center">
+    <div style="display:flex;justify-content:center"><span class="badge"><span class="dot"></span> Un solo autosalone per raggio d'azione</span></div>
+    <h1 class="h-lg reveal in" style="margin:20px auto 0;max-width:22ch">
+      Vediamo se la tua zona <span class="accent">è ancora libera</span>.
+    </h1>
+    <p class="lead reveal in" style="max-width:56ch;margin:20px auto 0">
+      Otto domande, due minuti. Servono a noi per capire se possiamo esserti utili davvero —
+      e a te per non perdere tempo in una call inutile.
+    </p>
+  </div>
+</section>
+
+<section class="sec-tight">
+  <div class="wrap">
+    <div class="grid" style="grid-template-columns:1.5fr .85fr;gap:26px;align-items:start" id="quiz-layout">
+
+      <div class="quiz reveal in">
+        <div class="quiz-prog"><i id="prog"></i></div>
+
+        <!-- 1 -->
+        <div class="quiz-step on" data-step="1">
+          <p class="qn">Domanda 1 di 8</p>
+          <h2>Che tipo di attività hai?</h2>
+          <div class="opts" data-field="attivita">
+            <button class="opt" type="button"><span class="k">A</span>Autosalone multimarca</button>
+            <button class="opt" type="button"><span class="k">B</span>Concessionario con reparto usato</button>
+            <button class="opt" type="button"><span class="k">C</span>Officina con compravendita</button>
+            <button class="opt" type="button"><span class="k">D</span>Agenzia di intermediazione / conto vendita</button>
+            <button class="opt" type="button"><span class="k">E</span>Sto per aprire</button>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="quiz-step" data-step="2">
+          <p class="qn">Domanda 2 di 8</p>
+          <h2>Dove si trova la tua attività?</h2>
+          <p class="qsub">Ci serve per controllare se l'area è già assegnata a un collega della rete.</p>
+          <div class="quiz-fields">
+            <div class="field"><label>Regione</label>
+              <select id="q-regione">
+                <option value="">Scegli…</option>
+                <option>Abruzzo</option><option>Basilicata</option><option>Calabria</option><option>Campania</option>
+                <option>Emilia-Romagna</option><option>Friuli-Venezia Giulia</option><option>Lazio</option><option>Liguria</option>
+                <option>Lombardia</option><option>Marche</option><option>Molise</option><option>Piemonte</option>
+                <option>Puglia</option><option>Sardegna</option><option>Sicilia</option><option>Toscana</option>
+                <option>Trentino-Alto Adige</option><option>Umbria</option><option>Valle d'Aosta</option><option>Veneto</option>
+              </select>
+            </div>
+            <div class="field"><label>Provincia o città</label><input type="text" id="q-citta" placeholder="Es. Bergamo"></div>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="quiz-step" data-step="3">
+          <p class="qn">Domanda 3 di 8</p>
+          <h2>Quante auto vendi in un anno?</h2>
+          <div class="opts" data-field="volume">
+            <button class="opt" type="button"><span class="k">A</span>Meno di 50</button>
+            <button class="opt" type="button"><span class="k">B</span>Da 50 a 150</button>
+            <button class="opt" type="button"><span class="k">C</span>Da 150 a 300</button>
+            <button class="opt" type="button"><span class="k">D</span>Più di 300</button>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="quiz-step" data-step="4">
+          <p class="qn">Domanda 4 di 8</p>
+          <h2>Da dove compri le auto oggi?</h2>
+          <p class="qsub">Puoi scegliere più di una risposta.</p>
+          <div class="opts" data-field="canali" data-multi="1">
+            <button class="opt" type="button"><span class="k">1</span>Aste online B2B (Auto1 e simili)</button>
+            <button class="opt" type="button"><span class="k">2</span>Fine noleggio e leasing</button>
+            <button class="opt" type="button"><span class="k">3</span>Concessionari e altri dealer</button>
+            <button class="opt" type="button"><span class="k">4</span>Importazione dall'estero</button>
+            <button class="opt" type="button"><span class="k">5</span>Privati da annunci (Autoscout24, Subito)</button>
+            <button class="opt" type="button"><span class="k">6</span>Permute dei miei clienti</button>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="quiz-step" data-step="5">
+          <p class="qn">Domanda 5 di 8</p>
+          <h2>Qual è il problema più grosso, oggi?</h2>
+          <div class="opts" data-field="problema">
+            <button class="opt" type="button"><span class="k">A</span>Margini troppo bassi su ogni auto</button>
+            <button class="opt" type="button"><span class="k">B</span>Pago le auto più di quanto vorrei</button>
+            <button class="opt" type="button"><span class="k">C</span>Le auto restano ferme troppo a lungo</button>
+            <button class="opt" type="button"><span class="k">D</span>Non trovo la fascia di auto che mi serve</button>
+            <button class="opt" type="button"><span class="k">E</span>Perdo troppo tempo a cercarle</button>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="quiz-step" data-step="6">
+          <p class="qn">Domanda 6 di 8</p>
+          <h2>Quanto riesci a dedicare agli acquisti?</h2>
+          <p class="qsub">Capitale che puoi muovere per comprare auto, non quanto spendi con noi.</p>
+          <div class="opts" data-field="budget">
+            <button class="opt" type="button"><span class="k">A</span>Fino a 30.000 €</button>
+            <button class="opt" type="button"><span class="k">B</span>Da 30.000 a 60.000 €</button>
+            <button class="opt" type="button"><span class="k">C</span>Da 60.000 a 80.000 €</button>
+            <button class="opt" type="button"><span class="k">D</span>Oltre 80.000 €</button>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="quiz-step" data-step="7">
+          <p class="qn">Domanda 7 di 8</p>
+          <h2>Chi decide sugli acquisti?</h2>
+          <div class="opts" data-field="decisore">
+            <button class="opt" type="button"><span class="k">A</span>Decido io e basta</button>
+            <button class="opt" type="button"><span class="k">B</span>Io insieme a un socio</button>
+            <button class="opt" type="button"><span class="k">C</span>C'è un responsabile acquisti</button>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="quiz-step" data-step="8">
+          <p class="qn">Ultimo passo</p>
+          <h2>Dove ti richiamiamo?</h2>
+          <p class="qsub">Un nostro responsabile ti contatta entro 12 ore lavorative. Nessun call center.</p>
+          <div class="quiz-fields">
+            <div class="field"><label>Nome e cognome</label><input type="text" id="q-nome" required></div>
+            <div class="field"><label>Nome dell'attività</label><input type="text" id="q-az" required></div>
+            <div class="field"><label>Telefono</label><input type="tel" id="q-tel" required></div>
+            <div class="field"><label>Email</label><input type="email" id="q-mail" required></div>
+            <div class="field full"><label>Quante persone lavorano con te?</label>
+              <select id="q-persone"><option>Solo io</option><option>2-4</option><option>5-10</option><option>Più di 10</option></select>
+            </div>
+            <div class="full">
+              <label class="consent"><input type="checkbox" id="q-privacy" required>
+                Acconsento al trattamento dei dati per essere ricontattato da Motors Online, come da privacy policy.</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-step" id="quiz-controls" style="display:block;padding-top:0">
+          <div class="quiz-nav">
+            <button class="quiz-back" id="btn-back" type="button" style="visibility:hidden">← Indietro</button>
+            <button class="btn btn-primary" id="btn-next" type="button">Avanti <svg><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+
+        <!-- esito -->
+        <div class="quiz-done" id="done"></div>
+      </div>
+
+      <!-- colonna laterale -->
+      <aside class="stack" id="quiz-side">
+        <div class="sidebox reveal in">
+          <h3>Perché ti facciamo domande</h3>
+          <ul>
+            <li><svg><use href="#check"/></svg> Lavoriamo con un solo autosalone per raggio d'azione: se la tua zona è presa, te lo diciamo subito.</li>
+            <li><svg><use href="#check"/></svg> Non è un servizio per tutti: se non siamo utili, risparmiamo tempo a entrambi.</li>
+            <li><svg><use href="#check"/></svg> Niente provvigioni sulle auto: si lavora con un'infrastruttura, non a percentuale.</li>
+            <li><svg><use href="#check"/></svg> Costi e tutele te li spiega un responsabile in call, non un modulo.</li>
+          </ul>
+        </div>
+
+        <div class="sidebox reveal in" data-delay="80">
+          <h3>Intanto, se vuoi</h3>
+          <p class="dim" style="margin:0 0 18px;font-size:14.5px">
+            Guarda la video guida che spiega l'intero metodo, oppure fai i conti con i nostri strumenti.
+          </p>
+          <a class="btn btn-ghost" href="https://www.motorsonlinemarketing.it/videoguida" target="_blank" rel="noopener" style="width:100%;justify-content:center">Guarda la video guida</a>
+          <a class="btn btn-ghost" href="strumenti.html" style="width:100%;justify-content:center;margin-top:10px">Calcola il tuo margine reale</a>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="../js/shell.js"></script>
+<script src="../js/quiz.js"></script>
+<script src="../js/sito.js"></script>
+</body>
+</html>

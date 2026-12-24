@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it" data-base="../" data-page="eventi">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stampa ed eventi — Motors Online</title>
+<meta name="description" content="Dealer Day, fiere automotive, meet-up aziendali e le 24 interviste dei titolari che lavorano con Motors Online.">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/sito.css">
+</head>
+<body>
+<main>
+
+<section class="page-hero with-photo">
+  <img class="bg" src="../img/hero-piazzale.jpg" alt="" aria-hidden="true">
+  <div class="wrap">
+    <p class="eyebrow reveal in">Stampa ed eventi</p>
+    <h1 class="h-lg reveal in">Dove ci trovi<br><span class="accent">quando usciamo dall'ufficio</span>.</h1>
+    <p class="lead reveal in">
+      Fiere, eventi di settore e incontri con gli autosaloni della rete. Il modo più veloce
+      per capire se siamo gli ultimi arrivati o no.
+    </p>
+  </div>
+</section>
+
+<section class="sec-tight">
+  <div class="wrap stack-lg">
+
+    <article class="event reveal">
+      <div class="ev-media slot" style="border-radius:0;border:0"><span>Dealer Day — galleria foto (stand, incontri, sala)</span></div>
+      <div class="ev-body">
+        <p class="when">Evento di settore</p>
+        <h3>Dealer Day</h3>
+        <p>Il principale appuntamento italiano per i concessionari e per chi lavora nell'usato.
+        Ci siamo andati per parlare con i titolari, non per fare volantinaggio: da lì sono nate
+        diverse collaborazioni che oggi sono nella rete.</p>
+        <p class="tool-note" style="margin-top:16px">▸ Materiale già su Drive: foto evento. Da scegliere le 6-8 migliori.</p>
+      </div>
+    </article>
+
+    <article class="event reveal">
+      <div class="ev-media slot" style="border-radius:0;border:0"><span>Meet-up aziendale — foto team</span></div>
+      <div class="ev-body">
+        <p class="when">Vita d'azienda</p>
+        <h3>Il meet-up del team</h3>
+        <p>Una volta l'anno i reparti si trovano di persona. Serve a chi lavora da remoto a ricordarsi
+        che dall'altra parte del gestionale ci sono delle persone — e a noi a decidere dove andare
+        nei dodici mesi dopo.</p>
+        <p class="tool-note" style="margin-top:16px">▸ Alessio in call: «non so se lo metterei, non è proprio in target». Sezione da tenere o togliere, decide lui.</p>
+      </div>
+    </article>
+
+    <article class="event reveal">
+      <div class="ev-media slot" style="border-radius:0;border:0"><span>Riprese drone della sede / piazzali partner</span></div>
+      <div class="ev-body">
+        <p class="when">Dietro le quinte</p>
+        <h3>Nei piazzali dei nostri autosaloni</h3>
+        <p>Le auto che compriamo non restano su uno schermo: finiscono su piazzali veri, di aziende vere,
+        in tutta Italia. Le riprese raccontano quello meglio di qualsiasi claim.</p>
+        <p class="tool-note" style="margin-top:16px">▸ 54 clip DJI già girate e su Drive: da selezionare e montare in un B-roll da 40-60 s.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- interviste -->
+<section class="sec" id="interviste" style="background:var(--ink-2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <p class="eyebrow reveal">Interviste</p>
+    <h2 class="h-lg reveal" data-delay="60" style="max-width:19ch">24 interviste, con nome e cognome.</h2>
+    <p class="lead reveal" data-delay="110" style="max-width:60ch;margin-top:20px">
+      Sono le interviste già pubblicate: autosaloni, concessionarie e agenzie di intermediazione
+      che raccontano com'è andata, dai primi 29 giorni ai due anni di collaborazione.
+    </p>
+
+    <div class="results" id="lista-interviste"></div>
+
+    <p class="tool-note" style="margin-top:20px">
+      ▸ Ogni card apre il video corrispondente. I file sono già online sul sito attuale:
+      vanno esportati e ricaricati (consigliato un hosting video, non YouTube embed, per la velocità).
+    </p>
+  </div>
+</section>
+
+<section class="sec-tight">
+  <div class="wrap">
+    <div class="final reveal">
+      <svg class="dots"><rect width="100%" height="100%" fill="url(#dt)"/></svg>
+      <h2 class="h-md">Vuoi essere la prossima intervista?</h2>
+      <p class="lead">Scopri se la zona del tuo autosalone è ancora disponibile.</p>
+      <div class="btn-row"><a class="btn btn-primary btn-lg" href="candidati.html">Candidati gratis <svg><use href="#arrow"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="../js/shell.js"></script>
+<script>
+/* le 24 interviste già pubbliche sul sito attuale */
+const INTERVISTE = [
+ ["17 auto acquistate e <em>52.137&thinsp;€ di utile</em>, in un paese di 12.000 anime.","Riccardo Falchi","Touring Car Srl — Arezzo"],
+ ["«Ero scettico sulla società estera. Oggi margino anche <em>7.000&thinsp;€ su una singola macchina</em>.»","Gian Maria Piolanti","Piolanti Auto &amp; Truck — Forlì"],
+ ["<em>21.300&thinsp;€ di utile</em> con 5 auto, nei primi 29 giorni.","Stefano Galimberti","Tecnoauto Service Srl — Bergamo"],
+ ["<em>+41.930&thinsp;€ di utile</em> con le prime 9 auto acquistate.","Livio Stillittano","Car Boutique — Muggiò"],
+ ["Agenzia di intermediazione: <em>più acquisti e più acquisizioni</em>.","Manuel Canale","Filiale Privacar — Brescia"],
+ ["«Facevo fatica a reperire la fascia più richiesta. <em>Motors Online è stata la soluzione.</em>»","Federico Bonomi","Autocom — Riccione"],
+ ["<em>+33.000&thinsp;€ di utile</em> con 11 auto nei primi 3 mesi.","Patrizio","Responsabile acquisti, Roma Car Trade — Roma"],
+ ["Aperto dal 1978: <em>19 auto nei primi 79 giorni</em>.","Giuseppe Minonni","Biemmecar Srl — Augusta"],
+ ["«<em>Arriva il privato in sede</em> che vuole vendere a buon prezzo, senza perdite di tempo.»","Giancarlo Maglionico","G.M. Motors — Ostuni"],
+ ["Autosalone aperto dal 1935: <em>più acquisti di usato</em> con Motors Online.","Pietro e Chiara","Macciò Luigi &amp; Figlio Srl — Genova"],
+ ["«<em>Arrivano così tanti affari</em> che a un certo punto ho dovuto stoppare il servizio.»","Nicholas Amoruso","Autoshop Srl — Varese"],
+ ["«Le auto mi permettono di <em>marginare meglio e vendere più velocemente</em>.»","Gino Fasan","Fasan Motors Srl — Pordenone"],
+ ["<em>21 auto in 86 giorni</em>, rivendute tutte entro 7 giorni dall'acquisto.","Luca Poli","Drivens — Cagliari"],
+ ["«Collaboriamo da molto tempo. <em>Se avete dubbi, lo consiglio vivamente.</em>»","Diego","D&amp;D Auto — Vicenza"],
+ ["«L'unico canale che mi ha permesso di <em>comprare le utilitarie a buon prezzo</em>.»","Samuele Bertocco","Bertocco Automobili dal 1995 — Vicenza"],
+ ["Inizialmente declina. <em>Dopo 2 anni diventa partner.</em>","Davide Erma","Caraholics Srl — Lambrugo"],
+ ["«Sono riuscito ad acquistare auto anche a <em>2.000&thinsp;€ in meno</em> di quanto le avrei pagate.»","Erik Galdini","Galdini Auto — Bergamo"],
+ ["«Con le aste avevo <em>margini bassi e rotazione lentissima</em>. Motors Online è stata la soluzione.»","Stefano Scarabelli","Supercar — Bologna"],
+ ["«Credevo fosse l'ennesima truffa. <em>Poi ho chiamato i partner in prima persona.</em>»","Riccardo Frascoli","Responsabile acquisti Carprice — Gallarate"],
+ ["<em>+30.300&thinsp;€ di utile</em> con 12 auto nei primi 3 mesi.","Fabrizio Falchi","Auto Meilogu — Sassari"],
+ ["Senza Autoscout24 e Subito: <em>15 auto in 2 mesi e +54.991&thinsp;€</em> di utile.","Fabrizio Piccinnu","Price Car — Olbia"],
+ ["<em>25.880&thinsp;€ di utile aggiuntivo in 84 giorni</em>.","Gianluca","GG Auto — Torino"],
+ ["«Oltre <em>20.000&thinsp;€ di profitto mensile aggiuntivo</em> da quando collaboro con Motors Online.»","Giovanni","Responsabile usato 2nd Chance Srl — Roma"],
+ ["<em>+8.200&thinsp;€ di utile</em> con 2 vetture rivendute 3 giorni dopo l'acquisto.","Patrizio Mannino","Responsabile usato Roma Car Trade — Roma"],
+];
+document.getElementById('lista-interviste').innerHTML = INTERVISTE.map(([claim,nome,dove],i)=>`
+<article class="result reveal" data-delay="${(i%3)*60}">
+  <div class="shot"><svg class="pattern"><rect width="100%" height="100%" fill="url(#dt)"/></svg>
+    <span class="pill">Video</span><span class="pb"><svg><use href="#play"/></svg></span></div>
+  <div class="body">
+    <p class="claim">${claim}</p>
+    <div class="who"><b>${nome}</b>${dove}</div>
+  </div>
+</article>`).join('');
+</script>
+<script src="../js/sito.js"></script>
+</body>
+</html>

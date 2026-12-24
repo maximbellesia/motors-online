@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outbound — Motors Online</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ====================== BARRA LATERALE ====================== -->
+  <aside class="sidebar">
+    <div class="sb-top">
+      <div class="sb-logo">
+        <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#E01A2B"/>
+          <path d="M11 28V13l9 10 9-10v15" stroke="#fff" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <div><b>MOTORS ONLINE</b><small>OUTBOUND</small></div>
+      </div>
+    </div>
+
+    <nav class="sb-nav">
+      <div class="sb-sec">Operatività</div>
+      <button class="sb-link on" data-v="dashboard">
+        <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z"/></svg>Dashboard</button>
+      <button class="sb-link" data-v="risposte">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Risposte<span class="cnt" id="r-cnt">0</span></button>
+      <button class="sb-link" data-v="campagne">
+        <svg viewBox="0 0 24 24"><path d="m3 11 19-8-8 19-2-8z"/></svg>Campagne</button>
+
+      <div class="sb-sec">Infrastruttura</div>
+      <button class="sb-link" data-v="caselle">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>Caselle e domini</button>
+      <button class="sb-link" data-v="liste">
+        <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Liste e scraping</button>
+      <button class="sb-link" data-v="sequenze">
+        <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 14h6v6h-6zM10 7h4a3 3 0 0 1 3 3v4"/></svg>Sequenze</button>
+      <button class="sb-link" data-v="impo">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7.5 19l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3 13.6H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.7 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 2.7-1.1V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1.3z"/></svg>Impostazioni</button>
+    </nav>
+
+    <div class="sb-foot">
+      <b style="color:var(--text-2)">Bozza locale.</b><br>
+      Nessuna mail parte, i numeri sono di esempio.<br>
+      In produzione: app separata dal CRM, su Vercel.
+    </div>
+  </aside>
+
+  <!-- ====================== CONTENUTO ====================== -->
+  <div class="main">
+    <header class="topbar">
+      <div><h1 id="tb-t">Dashboard</h1><p class="sub" id="tb-s">Come sta andando l'outbound, oggi</p></div>
+      <div class="acts">
+        <span class="pill ok"><i class="d"></i>Motore attivo</span>
+        <button class="btn btn-ghost btn-sm" onclick="toast('In produzione: esportazione CSV degli invii')">Esporta</button>
+      </div>
+    </header>
+
+    <!-- ---------- DASHBOARD ---------- -->
+    <section class="view on" id="v-dashboard">
+      <div class="grid g4" style="margin-bottom:18px">
+        <div class="kpi"><div class="k">Mail partite oggi</div><div class="v mono" id="k-oggi">0</div><div class="d" id="k-oggi-d"></div></div>
+        <div class="kpi"><div class="k">Risposte totali</div><div class="v mono" id="k-ris">0</div><div class="d" id="k-ris-d"></div></div>
+        <div class="kpi"><div class="k">Risposte positive</div><div class="v mono" style="color:var(--ok)" id="k-pos">0</div><div class="d" id="k-pos-d"></div></div>
+        <div class="kpi"><div class="k">Mail per positiva</div><div class="v mono" id="k-cpl">—</div><div class="d" id="k-cpl-d"></div></div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1.55fr 1fr;margin-bottom:18px">
+        <div class="card">
+          <header>
+            <div><h3>Ultimi 14 giorni</h3><p>Ogni barra è il totale partito quel giorno, follow-up compresi. I due buchi sono i fine settimana.</p></div>
+            <div class="legend">
+              <span><i style="background:rgba(224,26,43,.26)"></i>non aperte</span>
+              <span><i style="background:rgba(224,26,43,.78)"></i>aperte</span>
+              <span><i style="background:var(--ok)"></i>risposte</span>
+            </div>
+          </header>
+          <div class="body">
+            <div class="chart" id="chart"></div>
+            <div class="chart-x" id="chart-x"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <header><div><h3>Da guardare</h3><p>Caselle sopra soglia o in pausa</p></div></header>
+          <div class="body"><div id="allerte"></div>
+            <p class="note" style="margin-top:18px">Soglie: bounce oltre <code>1,2 %</code> o reputazione sotto <code>90</code>.
+              La casella si mette in pausa da sola e il volume si ridistribuisce sulle altre.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <header><div><h3>Campagne in esecuzione</h3><p>Stesse voci della sezione Campagne, in sintesi</p></div></header>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Campagna</th><th>Stato</th><th>Inviate</th><th>Aperte</th><th>Risposte</th><th>Positive</th><th>Call</th></tr></thead>
+          <tbody id="tb-camp"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ---------- CASELLE ---------- -->
+    <section class="view" id="v-caselle">
+      <div class="card" style="margin-bottom:18px">
+        <header>
+          <div><h3>Domini di invio</h3><p>I tre domini storici non si toccano: questi sono nuovi, dedicati all'outbound.</p></div>
+          <button class="btn btn-ghost btn-sm" onclick="toast('In produzione: aggiunta dominio + controllo DNS')">Aggiungi dominio</button>
+        </header>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Dominio</th><th>Caselle</th><th>Autenticazione</th><th>Reputazione</th></tr></thead>
+          <tbody id="tb-dom"></tbody>
+        </table></div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <header><div><h3>Caselle</h3><p>Limite giornaliero, stato del warm-up, bounce</p></div></header>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Casella</th><th>Stato</th><th>Oggi</th><th>Warm-up</th><th>Bounce</th><th>Rep.</th></tr></thead>
+          <tbody id="tb-cas"></tbody>
+        </table></div>
+      </div>
+
+      <div class="card">
+        <header><div><h3>Scaletta di riscaldamento</h3><p>Quella scritta nel documento di Alessio, applicata a ogni casella nuova</p></div></header>
+        <div class="body">
+          <div class="seq" id="warmup"></div>
+          <p class="note">A regime ogni casella fa <b>50 invii nuovi al giorno</b>; i follow-up viaggiano a parte, fino a
+            <b>100 al giorno</b> per casella. Con 12 caselle fanno circa <b>600 contatti nuovi al giorno</b>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- LISTE ---------- -->
+    <section class="view" id="v-liste">
+      <div class="card" style="margin-bottom:18px">
+        <header>
+          <div><h3>Fonti</h3><p>Da dove vengono estratti i concessionari</p></div>
+          <button class="btn btn-primary btn-sm" id="btn-scrape">Lancia un'estrazione di prova</button>
+        </header>
+        <div class="body" style="padding-bottom:0">
+          <div class="bar" style="height:5px;margin-bottom:10px"><i id="scrape-bar" style="width:0"></i></div>
+          <p id="scrape-out" style="margin:0 0 18px;font-size:13px;color:var(--muted)">Pronto.</p>
+        </div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Fonte</th><th>Schede lette</th><th>Qualificati</th><th>Stato</th><th>Aggiornata</th></tr></thead>
+          <tbody id="tb-fonti"></tbody>
+        </table></div>
+      </div>
+
+      <div class="grid g2" style="margin-bottom:18px">
+        <div class="card">
+          <header><div><h3>Chi non contattiamo</h3><p>Filtro sul nome dell'insegna</p></div></header>
+          <div class="body">
+            <div class="chips" id="escl"></div>
+            <p class="note" style="margin-top:16px" id="escl-note"></p>
+          </div>
+        </div>
+        <div class="card">
+          <header><div><h3>Doppioni</h3><p>Come teniamo pulito l'elenco</p></div></header>
+          <div class="body">
+            <div class="ai-row"><span>Chiave di confronto</span><b>dominio mail + P. IVA</b></div>
+            <div class="ai-row"><span>Già contattati</span><b>esclusi per 180 giorni</b></div>
+            <div class="ai-row"><span>Bounce definitivo</span><b>escluso per sempre</b></div>
+            <div class="ai-row"><span>Risposta "non interessato"</span><b>escluso per 12 mesi</b></div>
+            <div class="ai-row"><span>Clienti della rete</span><b>esclusi sempre (sync dal CRM)</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <header><div><h3>Liste pronte</h3><p>Quello che entra nelle campagne</p></div></header>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Lista</th><th>Contatti</th><th>Mai contattati</th><th>Già contattati</th><th>Esclusi</th><th>Stato</th></tr></thead>
+          <tbody id="tb-liste"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ---------- SEQUENZE ---------- -->
+    <section class="view" id="v-sequenze">
+      <div class="grid" style="grid-template-columns:1.6fr 1fr">
+        <div class="card">
+          <header>
+            <div><h3 id="seq-nome"></h3><p id="seq-nota"></p></div>
+            <div style="display:flex;gap:8px">
+              <button class="chip seq-tab on" data-s="A">Sequenza A</button>
+              <button class="chip seq-tab" data-s="B">Sequenza B</button>
+            </div>
+          </header>
+          <div class="body">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px" id="seq-stat"></div>
+            <div class="seq" id="seq-list"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card" style="margin-bottom:18px">
+            <header><div><h3>A contro B</h3><p>Stesse liste, stesse caselle</p></div></header>
+            <div class="body"><div id="ab"></div></div>
+          </div>
+          <div class="card">
+            <header><div><h3>Regole</h3></div></header>
+            <div class="body">
+              <div class="ai-row"><span>Stop alla risposta</span><b>sì</b></div>
+              <div class="ai-row"><span>Stop al click sul link di disiscrizione</span><b>sì</b></div>
+              <div class="ai-row"><span>Giorni di invio</span><b>lun — ven</b></div>
+              <div class="ai-row"><span>Fascia oraria</span><b>08:30 — 18:30</b></div>
+              <div class="ai-row"><span>Pausa fra un invio e l'altro</span><b>90 — 240 s, casuale</b></div>
+              <p class="note" style="margin-top:16px">I testi sono quelli del documento di Alessio per la A; la B è una
+                proposta nostra da testare, costruita sullo stesso contenuto ma con un'apertura diversa.
+                <b>Da far leggere ad Alessio prima di mandarla.</b></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- CAMPAGNE ---------- -->
+    <section class="view" id="v-campagne">
+      <div class="card" style="margin-bottom:18px">
+        <header>
+          <div><h3>Campagne</h3><p>Una campagna = una lista + una sequenza + un gruppo di caselle</p></div>
+          <button class="btn btn-primary btn-sm" onclick="toast('In produzione: creazione guidata della campagna')">Nuova campagna</button>
+        </header>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Campagna</th><th>Stato</th><th>Inviate</th><th>Aperte</th><th>Risposte</th><th>Positive</th><th>Call</th></tr></thead>
+          <tbody id="tb-camp2"></tbody>
+        </table></div>
+      </div>
+
+      <div class="grid g3">
+        <div class="card"><div class="body">
+          <p class="k" style="font-size:12px;color:var(--muted)">Come si ferma una campagna</p>
+          <p style="margin:10px 0 0;font-size:13.5px;color:var(--text-2);line-height:1.75">
+            In pausa gli invii nuovi si fermano, i follow-up già programmati partono lo stesso.
+            Per fermare tutto si usa lo stop secco, che svuota anche la coda.</p>
+        </div></div>
+        <div class="card"><div class="body">
+          <p class="k" style="font-size:12px;color:var(--muted)">Come si divide il traffico</p>
+          <p style="margin:10px 0 0;font-size:13.5px;color:var(--text-2);line-height:1.75">
+            Ogni contatto viene assegnato a una sequenza quando entra in campagna e non cambia più,
+            così il confronto A/B resta pulito anche sui follow-up.</p>
+        </div></div>
+        <div class="card"><div class="body">
+          <p class="k" style="font-size:12px;color:var(--muted)">Come si scelgono le caselle</p>
+          <p style="margin:10px 0 0;font-size:13.5px;color:var(--text-2);line-height:1.75">
+            Il motore gira sulle caselle disponibili in base al limite residuo del giorno.
+            Una casella in pausa viene saltata e il suo volume si ridistribuisce.</p>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ---------- RISPOSTE ---------- -->
+    <section class="view" id="v-risposte">
+      <div class="card">
+        <header>
+          <div>
+            <h3>Arrivate</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="r-sum"></div>
+          </div>
+          <div class="chips">
+            <button class="chip r-filtro on" data-f="tutte">Tutte</button>
+            <button class="chip r-filtro" data-f="interessato">Interessati</button>
+            <button class="chip r-filtro" data-f="informazioni">Info</button>
+            <button class="chip r-filtro" data-f="rinvio">Rinvii</button>
+            <button class="chip r-filtro" data-f="non interessato">No</button>
+            <button class="chip r-filtro" data-f="bounce">Bounce</button>
+          </div>
+        </header>
+        <div class="inbox">
+          <div class="inbox-list" id="inbox"></div>
+          <div class="inbox-detail" id="detail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- IMPOSTAZIONI ---------- -->
+    <section class="view" id="v-impo">
+      <div class="grid g2" style="margin-bottom:18px">
+        <div class="card">
+          <header><div><h3>Limiti e orari</h3></div></header>
+          <div class="body grid" style="gap:16px">
+            <label class="field"><span>Invii nuovi al giorno, per casella <em>a regime</em></span><input type="number" value="50"></label>
+            <label class="field"><span>Follow-up al giorno, per casella</span><input type="number" value="100"></label>
+            <label class="field"><span>Fascia oraria</span>
+              <select><option>08:30 — 18:30</option><option>09:00 — 19:00</option><option>Tutto il giorno</option></select></label>
+            <label class="field"><span>Giorni</span>
+              <select><option>Lunedì — venerdì</option><option>Lunedì — sabato</option></select></label>
+            <label class="switch"><input type="checkbox" checked> Metti in pausa la casella se il bounce supera 1,2 %</label>
+            <label class="switch"><input type="checkbox" checked> Pausa casuale fra un invio e l'altro</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <header><div><h3>Tracciamento</h3></div></header>
+          <div class="body grid" style="gap:16px">
+            <label class="switch"><input type="checkbox" checked> Traccia le aperture</label>
+            <label class="switch"><input type="checkbox"> Traccia i click <em style="color:var(--muted-2);font-size:12px">(peggiora la consegna)</em></label>
+            <label class="switch"><input type="checkbox" checked> Link di disiscrizione in fondo a ogni mail</label>
+            <label class="switch"><input type="checkbox" checked> Registra ogni invio nel log</label>
+            <p class="note">Il tracciamento delle aperture usa un pixel sul dominio di invio, non su
+              <code>motorsonlinemarketing.it</code>: il dominio del sito resta pulito.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <header><div><h3>Collegamento al CRM</h3><p>Motorgest — gestito da Luca</p></div></header>
+          <div class="body grid" style="gap:16px">
+            <label class="field"><span>Pipeline di destinazione</span>
+              <select><option>Setting — nuove risposte</option><option>Lead magnet</option><option>Candidature sito</option></select></label>
+            <label class="field"><span>Chi riceve la task</span>
+              <select><option>Reparto setting</option><option>Responsabile commerciale</option></select></label>
+            <label class="switch"><input type="checkbox" checked> Crea il contatto solo se la risposta contiene un numero</label>
+            <label class="switch"><input type="checkbox" checked> Allega il thread completo in nota</label>
+            <p class="note">Serve l'accesso API al CRM. <b>Da chiedere a Luca</b> insieme alle credenziali del dominio.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <header><div><h3>Risposte automatiche</h3><p>Come chiesto in call: nessun supervisore umano</p></div></header>
+          <div class="body grid" style="gap:16px">
+            <label class="switch"><input type="checkbox" checked> Rispondi da solo a chi chiede informazioni</label>
+            <label class="switch"><input type="checkbox" checked> Manda la video guida a chi dice di no</label>
+            <label class="switch"><input type="checkbox" checked> Riprogramma da solo i rinvii ("risentiamoci a gennaio")</label>
+            <label class="switch"><input type="checkbox"> Mandami un riepilogo giornaliero</label>
+            <label class="field"><span>Link della video guida</span>
+              <input type="text" value="https://www.motorsonlinemarketing.it/videoguida"></label>
+          </div>
+        </div>
+      </div>
+
+      <p class="note" style="margin-top:18px">
+        ▸ <b>Cosa manca per andare in produzione.</b> Domini nuovi da registrare e configurare (SPF, DKIM, DMARC),
+        provider di invio, accesso API al CRM Motorgest, e il via libera di Alessio sui testi della sequenza B.
+        Consegna prevista: <b>10 gennaio</b>.
+      </p>
+    </section>
+
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="js/dati.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // la tabella delle campagne compare in due viste
+  document.getElementById('tb-camp2').innerHTML = document.getElementById('tb-camp').innerHTML;
+</script>
+</body>
+</html>
