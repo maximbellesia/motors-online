@@ -18,7 +18,7 @@ const DEFS = `
     <line x1="0" y1="66" x2="88" y2="66" stroke="#fff" stroke-opacity=".045" stroke-width="1"/>
   </pattern>
   <pattern id="dt" width="26" height="26" patternUnits="userSpaceOnUse">
-    <circle cx="1.4" cy="1.4" r="1.1" fill="#fff" opacity=".1"/>
+    <circle cx="1.4" cy="1.4" r="1.1" fill="currentColor" opacity=".16"/>
   </pattern>
   <symbol id="arrow" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.5v17l15-8.5z"/></symbol>
@@ -26,7 +26,7 @@ const DEFS = `
   <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.6 7 .7-5.2 4.8 1.5 7-6.3-3.6L5.7 21l1.5-7L2 9.3l7-.7z"/></symbol>
 </defs></svg>`;
 
-const LOGO = `<img class="mark" src="${BASE}img/logo-nav.png" alt="Motors Online" width="484" height="160">`;
+const LOGO = `<img class="mark light" src="${BASE}img/logo-nav.png" alt="Motors Online" width="484" height="160"><img class="mark dark" src="${BASE}img/logo-nav-dark.png" alt="" aria-hidden="true" width="484" height="160">`;
 
 const LINKS = [
   ['Come compri oggi', BASE + 'index.html#casistiche', 'casistiche'],
@@ -43,7 +43,7 @@ ${DEFS}
   <div class="bar">
     <a class="logo" href="${BASE}index.html">${LOGO}</a>
     <nav class="nav">
-      ${LINKS.map(([t, h, id]) => `<a href="${h}"${id === HERE ? ' style="color:#fff"' : ''}>${t}</a>`).join('')}
+      ${LINKS.map(([t, h, id]) => `<a href="${h}"${id === HERE ? ' style="color:var(--hd-fg)"' : ''}>${t}</a>`).join('')}
     </nav>
     <div class="header-cta">
       <a class="btn btn-primary" href="${BASE}pagine/candidati.html">Verifica la tua zona <svg><use href="#arrow"/></svg></a>
@@ -54,7 +54,7 @@ ${DEFS}
 <div class="mobile-nav">
   <button class="close" aria-label="Chiudi">&times;</button>
   ${LINKS.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}
-  <a href="${BASE}pagine/candidati.html" style="color:var(--red-2)">Verifica la tua zona →</a>
+  <a href="${BASE}pagine/candidati.html" style="color:#FF3747">Verifica la tua zona →</a>
 </div>`);
 
 document.body.insertAdjacentHTML('beforeend', `

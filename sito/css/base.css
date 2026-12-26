@@ -1,51 +1,82 @@
 /* ============================================================
    MOTORS ONLINE — Sistema di design
-   Mix delle reference indicate da Alessio:
-   · Theory Holding  → nero premium, accento acido, numeri grandi, calma
-   · Military Agency → display condensato, "LO SO, ... MA ...", casistiche
-   · Fagiani         → card risultato, griglia a puntini, CTA finale
-   · OralPro         → "tre cose fatte meglio di chiunque", loghi rete, numeri
-   Accento: il rosso del marchio Motors Online (non il verde delle reference).
+   Registro: corporate chiaro, sulla scia di OralPro.
+   Il sito è chiaro di base e alterna bianco / grigio chiarissimo.
+   Le sezioni scure sono l'eccezione (hero, video, CTA finale):
+   si ottengono con la classe .on-dark, che ribalta i token.
+   Accento: il rosso del marchio Motors Online.
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 :root{
-  /* superfici */
-  --ink:        #07080A;
-  --ink-2:      #0B0D10;
-  --surface:    #101317;
-  --surface-2:  #161A1F;
-  --line:       rgba(255,255,255,.085);
-  --line-2:     rgba(255,255,255,.14);
+  /* ---- token di contesto: valori CHIARI ---- */
+  --bg:        #FFFFFF;
+  --bg-2:      #F4F5F9;
+  --card:      #FFFFFF;
+  --card-2:    #FAFBFD;
 
-  /* testo */
-  --text:       #F4F5F7;
-  --text-2:     #C3C8CF;
-  --muted:      #8B929B;
-  --muted-2:    #636A73;
+  --fg:        #0B0E14;
+  --fg-2:      #4C5564;
+  --muted:     #79818F;
+  --muted-2:   #9AA1AD;
 
-  /* marchio */
+  --line:      #E5E7EE;
+  --line-2:    #D4D8E2;
+  --tint:      rgba(11,14,20,.035);
+
+  --shadow:    0 1px 2px rgba(11,14,20,.05), 0 16px 34px -22px rgba(11,14,20,.22);
+  --shadow-lg: 0 2px 4px rgba(11,14,20,.05), 0 30px 60px -30px rgba(11,14,20,.26);
+
+  /* ---- marchio (uguale ovunque) ---- */
+  --red:        #D8121F;
+  --red-2:      #F02232;
+  --red-dim:    rgba(216,18,31,.09);
+  --red-line:   rgba(216,18,31,.26);
+
+  --ok:         #0E9F6E;
+  --warn:       #B8791A;
+
+  /* ---- misure ---- */
+  --max:        1200px;
+  --max-narrow: 860px;
+  --r-sm:       10px;
+  --r:          14px;
+  --r-lg:       20px;
+  --r-xl:       28px;
+
+  --sp-section: clamp(76px, 9vw, 136px);
+  --ease:       cubic-bezier(.22,.61,.36,1);
+}
+
+/* ---- ribaltamento su fondo scuro ---- */
+.on-dark{
+  --bg:        #0B0E14;
+  --bg-2:      #11151C;
+  --card:      #12171F;
+  --card-2:    #171D26;
+
+  --fg:        #F5F6F8;
+  --fg-2:      #C2C8D2;
+  --muted:     #878F9C;
+  --muted-2:   #646B78;
+
+  --line:      rgba(255,255,255,.10);
+  --line-2:    rgba(255,255,255,.19);
+  --tint:      rgba(255,255,255,.05);
+
+  --shadow:    none;
+  --shadow-lg: none;
+
   --red:        #E01A2B;
   --red-2:      #FF3747;
-  --red-dim:    rgba(224,26,43,.14);
-  --red-line:   rgba(224,26,43,.35);
+  --red-dim:    rgba(224,26,43,.16);
+  --red-line:   rgba(224,26,43,.38);
 
-  /* semantica */
   --ok:         #27C08A;
-  --warn:       #E8B33C;
 
-  /* misure */
-  --max:        1240px;
-  --max-narrow: 880px;
-  --r-sm:       10px;
-  --r:          16px;
-  --r-lg:       24px;
-  --r-xl:       32px;
-
-  --sp-section: clamp(72px, 9vw, 140px);
-
-  --ease:       cubic-bezier(.22,.61,.36,1);
+  background:var(--bg);
+  color:var(--fg);
 }
 
 *,*::before,*::after{ box-sizing:border-box; }
@@ -54,11 +85,12 @@ html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
 
 body{
   margin:0;
-  background:var(--ink);
-  color:var(--text);
+  background:var(--bg);
+  color:var(--fg);
   font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   font-size:17px;
   line-height:1.62;
+  letter-spacing:-.011em;
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
   overflow-x:hidden;
@@ -73,26 +105,27 @@ button{ font:inherit; color:inherit; }
 /* ---------- tipografia ---------- */
 
 h1,h2,h3,h4,.display{
-  font-family:'Archivo',sans-serif;
-  font-weight:800;
-  letter-spacing:-.028em;
-  line-height:1.03;
+  font-family:'Inter Tight','Inter',sans-serif;
+  font-weight:700;
+  letter-spacing:-.034em;
+  line-height:1.06;
   margin:0;
   text-wrap:balance;
 }
 
-.h-xl{ font-size:clamp(35px,5.1vw,66px); }
-.h-lg{ font-size:clamp(32px,4.6vw,60px); }
-.h-md{ font-size:clamp(26px,3.2vw,40px); }
-.h-sm{ font-size:clamp(20px,2.1vw,27px); letter-spacing:-.02em; }
+.h-xl{ font-size:clamp(34px,4.9vw,62px); letter-spacing:-.042em; }
+.h-lg{ font-size:clamp(30px,4.2vw,52px); letter-spacing:-.04em; }
+.h-md{ font-size:clamp(24px,3vw,36px); letter-spacing:-.034em; }
+.h-sm{ font-size:clamp(19px,2vw,25px); letter-spacing:-.026em; }
 
-.accent{ color:var(--red-2); }
+.accent{ color:var(--red); }
+.on-dark .accent{ color:var(--red-2); }
 .dim{ color:var(--muted); }
 
 .lead{
-  font-size:clamp(17px,1.5vw,20px);
-  color:var(--text-2);
-  line-height:1.6;
+  font-size:clamp(17px,1.45vw,19.5px);
+  color:var(--fg-2);
+  line-height:1.62;
   margin:0;
   text-wrap:pretty;
 }
@@ -101,7 +134,7 @@ h1,h2,h3,h4,.display{
   font-family:'Inter',sans-serif;
   font-size:12px;
   font-weight:600;
-  letter-spacing:.17em;
+  letter-spacing:.16em;
   text-transform:uppercase;
   color:var(--muted);
   margin:0 0 18px;
@@ -111,7 +144,7 @@ h1,h2,h3,h4,.display{
 }
 .eyebrow::before{
   content:'';
-  width:22px; height:1px;
+  width:20px; height:1px;
   background:var(--red);
   flex:none;
 }
@@ -123,7 +156,11 @@ h1,h2,h3,h4,.display{
 .wrap-narrow{ width:min(100% - 48px, var(--max-narrow)); margin-inline:auto; }
 section{ position:relative; }
 .sec{ padding-block:var(--sp-section); }
-.sec-tight{ padding-block:clamp(48px,6vw,84px); }
+.sec-tight{ padding-block:clamp(52px,6vw,86px); }
+
+/* alternanza delle superfici */
+.sec--alt{ background:var(--bg-2); }
+.sec--line{ border-top:1px solid var(--line); }
 
 .center{ text-align:center; }
 .stack-sm > * + *{ margin-top:14px; }
@@ -147,7 +184,7 @@ section{ position:relative; }
   font-family:'Inter',sans-serif;
   font-size:15px;
   font-weight:600;
-  letter-spacing:-.01em;
+  letter-spacing:-.012em;
   cursor:pointer;
   transition:transform .25s var(--ease), background .25s var(--ease),
              border-color .25s var(--ease), box-shadow .25s var(--ease);
@@ -159,36 +196,50 @@ section{ position:relative; }
 .btn-primary{
   background:var(--red);
   color:#fff;
-  box-shadow:0 10px 34px -12px rgba(224,26,43,.85);
+  box-shadow:0 10px 26px -12px rgba(216,18,31,.6);
 }
 .btn-primary:hover{ background:var(--red-2); transform:translateY(-2px); }
 
 .btn-ghost{
-  background:rgba(255,255,255,.04);
+  background:var(--card);
   border-color:var(--line-2);
-  color:var(--text);
-  backdrop-filter:blur(8px);
+  color:var(--fg);
 }
-.btn-ghost:hover{ background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.28); }
+.btn-ghost:hover{ border-color:var(--fg); background:var(--card); }
+.on-dark .btn-ghost{ background:rgba(255,255,255,.05); backdrop-filter:blur(8px); }
+.on-dark .btn-ghost:hover{ background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.3); }
 
-.btn-light{ background:#fff; color:#0B0D10; }
+.btn-dark{ background:var(--fg); color:var(--bg); }
+.btn-dark:hover{ transform:translateY(-2px); }
+.btn-light{ background:#fff; color:#0B0E14; }
 .btn-light:hover{ transform:translateY(-2px); }
 
-.btn-lg{ padding:18px 34px; font-size:16px; }
+.btn-lg{ padding:17px 32px; font-size:16px; }
 .btn-row{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+
+/* link con freccia, stile OralPro */
+.lnk{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:15px; font-weight:600; color:var(--red);
+  letter-spacing:-.012em;
+}
+.lnk svg{ width:15px; height:15px; transition:transform .3s var(--ease); }
+.lnk:hover svg{ transform:translateX(4px); }
+.on-dark .lnk{ color:var(--red-2); }
 
 /* ---------- card ---------- */
 
 .card{
-  background:linear-gradient(170deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  background:var(--card);
   border:1px solid var(--line);
   border-radius:var(--r-lg);
   padding:30px;
   position:relative;
   overflow:hidden;
+  box-shadow:var(--shadow);
 }
 .card-plain{
-  background:var(--surface);
+  background:var(--card-2);
   border:1px solid var(--line);
   border-radius:var(--r-lg);
   padding:30px;
@@ -202,13 +253,13 @@ section{ position:relative; }
   padding:7px 14px;
   border:1px solid var(--line-2);
   border-radius:999px;
-  background:rgba(255,255,255,.035);
-  font-size:12.5px; font-weight:600; letter-spacing:.04em;
-  color:var(--text-2);
+  background:var(--card);
+  font-size:12.5px; font-weight:600; letter-spacing:.03em;
+  color:var(--fg-2);
 }
 .badge .dot{
   width:6px; height:6px; border-radius:50%;
-  background:var(--red-2);
+  background:var(--red);
   box-shadow:0 0 0 4px var(--red-dim);
 }
 .mono{ font-variant-numeric:tabular-nums; }
@@ -216,25 +267,25 @@ section{ position:relative; }
 /* segnaposto materiale cliente — visibile e intenzionale */
 .slot{
   position:relative;
-  border:1px dashed rgba(255,255,255,.2);
+  border:1px dashed var(--line-2);
   border-radius:var(--r);
   background:
-    repeating-linear-gradient(135deg, rgba(255,255,255,.022) 0 10px, transparent 10px 20px),
-    var(--surface);
+    repeating-linear-gradient(135deg, var(--tint) 0 10px, transparent 10px 20px),
+    var(--card-2);
   display:flex; align-items:center; justify-content:center;
   text-align:center;
   padding:22px;
-  color:var(--muted-2);
+  color:var(--muted);
   font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
 }
 .slot span{ max-width:30ch; line-height:1.7; }
 
 /* ---------- animazione di ingresso ---------- */
 
-.reveal{ opacity:0; transform:translateY(26px); }
+.reveal{ opacity:0; transform:translateY(24px); }
 .reveal.in{
   opacity:1; transform:none;
-  transition:opacity .85s var(--ease), transform .85s var(--ease);
+  transition:opacity .8s var(--ease), transform .8s var(--ease);
 }
 @media (prefers-reduced-motion:reduce){
   .reveal{ opacity:1 !important; transform:none !important; }
