@@ -307,7 +307,8 @@ body.light-head .logo .mark.dark{ opacity:1; }
 .caso:hover .caso-ph img{ transform:scale(1.035); }
 .caso-ph::after{
   content:''; position:absolute; inset:0;
-  background:linear-gradient(190deg, rgba(11,14,20,.5) 0%, rgba(11,14,20,.1) 42%, rgba(11,14,20,.62) 100%);
+  background:
+    linear-gradient(185deg, rgba(11,14,20,.52) 0%, rgba(11,14,20,.12) 34%, rgba(11,14,20,.5) 64%, rgba(11,14,20,.86) 100%);
 }
 .caso-ph .n{
   position:absolute; z-index:2; top:20px; left:22px;
@@ -319,6 +320,7 @@ body.light-head .logo .mark.dark{ opacity:1; }
   font-family:'Inter Tight',sans-serif; font-weight:700;
   font-size:clamp(23px,2.6vw,33px); letter-spacing:-.035em; line-height:1.08;
   color:#fff; text-wrap:balance;
+  text-shadow:0 2px 18px rgba(11,14,20,.55);
 }
 
 .caso-body{ padding:clamp(26px,2.8vw,40px); display:flex; flex-direction:column; }
