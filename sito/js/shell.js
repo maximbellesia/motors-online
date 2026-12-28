@@ -47,7 +47,7 @@ ${DEFS}
       ${LINKS.map(([t, h, id]) => `<a href="${h}"${id === HERE ? ' style="color:var(--hd-fg)"' : ''}>${t}</a>`).join('')}
     </nav>
     <div class="header-cta">
-      <a class="nav-job${HERE === 'carriere' ? ' here' : ''}" href="${CARRIERE}">Carriere</a>
+      <a class="nav-job${HERE === 'carriere' ? ' here' : ''}" href="${CARRIERE}">Lavora con noi</a>
       <a class="btn btn-primary" href="${BASE}pagine/candidati.html">Verifica la tua zona <svg><use href="#arrow"/></svg></a>
       <button class="burger" aria-label="Apri il menu"><i></i></button>
     </div>
@@ -56,7 +56,7 @@ ${DEFS}
 <div class="mobile-nav">
   <button class="close" aria-label="Chiudi">&times;</button>
   ${LINKS.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}
-  <a href="${CARRIERE}">Carriere</a>
+  <a href="${CARRIERE}">Lavora con noi</a>
   <a href="${BASE}pagine/candidati.html" style="color:#FF3747">Verifica la tua zona →</a>
 </div>`);
 
@@ -74,7 +74,6 @@ document.body.insertAdjacentHTML('beforeend', `
         <ul>
           <li><a href="${BASE}index.html#casistiche">Come compri oggi</a></li>
           <li><a href="${BASE}index.html#metodo">Il meccanismo in 4 step</a></li>
-          <li><a href="${BASE}index.html#confronto">Il confronto</a></li>
           <li><a href="${BASE}pagine/risultati.html">Risultati e casi studio</a></li>
           <li><a href="${BASE}pagine/candidati.html">Esclusiva di zona</a></li>
         </ul>
@@ -84,7 +83,7 @@ document.body.insertAdjacentHTML('beforeend', `
         <ul>
           <li><a href="${BASE}pagine/team.html">Chi siamo</a></li>
           <li><a href="${BASE}pagine/stampa-eventi.html">Stampa ed eventi</a></li>
-          <li><a href="${CARRIERE}">Carriere</a></li>
+          <li><a href="${CARRIERE}">Lavora con noi</a></li>
         </ul>
       </div>
       <div>
