@@ -29,13 +29,14 @@ const DEFS = `
 const LOGO = `<img class="mark light" src="${BASE}img/logo-nav.png" alt="Motors Online" width="484" height="160"><img class="mark dark" src="${BASE}img/logo-nav-dark.png" alt="" aria-hidden="true" width="484" height="160">`;
 
 const LINKS = [
-  ['Come compri oggi', BASE + 'index.html#casistiche', 'casistiche'],
-  ['Il metodo',        BASE + 'index.html#metodo',     'metodo'],
-  ['Risultati',        BASE + 'index.html#risultati',  'risultati'],
-  ['Team',             BASE + 'pagine/team.html',      'team'],
-  ['Stampa ed eventi', BASE + 'pagine/stampa-eventi.html', 'eventi'],
-  ['Strumenti gratuiti', BASE + 'pagine/strumenti.html', 'strumenti'],
+  ['Home',               BASE + 'index.html',               'home'],
+  ['Risultati',          BASE + 'pagine/risultati.html',    'risultati'],
+  ['Chi siamo',          BASE + 'pagine/team.html',         'team'],
+  ['Stampa ed eventi',   BASE + 'pagine/stampa-eventi.html','eventi'],
+  ['Strumenti gratuiti', BASE + 'pagine/strumenti.html',    'strumenti'],
 ];
+
+const CARRIERE = BASE + 'pagine/lavora-con-noi.html';
 
 document.body.insertAdjacentHTML('afterbegin', `
 ${DEFS}
@@ -46,6 +47,7 @@ ${DEFS}
       ${LINKS.map(([t, h, id]) => `<a href="${h}"${id === HERE ? ' style="color:var(--hd-fg)"' : ''}>${t}</a>`).join('')}
     </nav>
     <div class="header-cta">
+      <a class="nav-job${HERE === 'carriere' ? ' here' : ''}" href="${CARRIERE}">Carriere</a>
       <a class="btn btn-primary" href="${BASE}pagine/candidati.html">Verifica la tua zona <svg><use href="#arrow"/></svg></a>
       <button class="burger" aria-label="Apri il menu"><i></i></button>
     </div>
@@ -54,6 +56,7 @@ ${DEFS}
 <div class="mobile-nav">
   <button class="close" aria-label="Chiudi">&times;</button>
   ${LINKS.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}
+  <a href="${CARRIERE}">Carriere</a>
   <a href="${BASE}pagine/candidati.html" style="color:#FF3747">Verifica la tua zona →</a>
 </div>`);
 
@@ -70,18 +73,18 @@ document.body.insertAdjacentHTML('beforeend', `
         <h5>Il servizio</h5>
         <ul>
           <li><a href="${BASE}index.html#casistiche">Come compri oggi</a></li>
-          <li><a href="${BASE}index.html#metodo">Il metodo in 4 step</a></li>
-          <li><a href="${BASE}index.html#risultati">Risultati dei clienti</a></li>
-          <li><a href="${BASE}index.html#domande">Domande frequenti</a></li>
+          <li><a href="${BASE}index.html#metodo">Il meccanismo in 4 step</a></li>
+          <li><a href="${BASE}index.html#confronto">Il confronto</a></li>
+          <li><a href="${BASE}pagine/risultati.html">Risultati e casi studio</a></li>
           <li><a href="${BASE}pagine/candidati.html">Esclusiva di zona</a></li>
         </ul>
       </div>
       <div>
         <h5>Azienda</h5>
         <ul>
-          <li><a href="${BASE}pagine/team.html">Team</a></li>
+          <li><a href="${BASE}pagine/team.html">Chi siamo</a></li>
           <li><a href="${BASE}pagine/stampa-eventi.html">Stampa ed eventi</a></li>
-          <li><a href="${BASE}pagine/lavora-con-noi.html">Lavora con noi</a></li>
+          <li><a href="${CARRIERE}">Carriere</a></li>
         </ul>
       </div>
       <div>
@@ -90,6 +93,7 @@ document.body.insertAdjacentHTML('beforeend', `
           <li><a href="${BASE}pagine/strumenti.html#margine">Calcolatore di margine</a></li>
           <li><a href="${BASE}pagine/strumenti.html#ritiro">Prezzo massimo di ritiro</a></li>
           <li><a href="${BASE}pagine/strumenti.html#giacenza">Costo della giacenza</a></li>
+          <li><a href="${BASE}pagine/strumenti.html#canali">Quanto ti costano i canali</a></li>
         </ul>
       </div>
     </div>
@@ -100,3 +104,18 @@ document.body.insertAdjacentHTML('beforeend', `
     </div>
   </div>
 </footer>`);
+
+/* ---- testo non selezionabile e non copiabile (richiesta Alessio 28/12) ---- */
+document.addEventListener('copy',      e => e.preventDefault());
+document.addEventListener('cut',       e => e.preventDefault());
+document.addEventListener('dragstart', e => e.preventDefault());
+document.addEventListener('contextmenu', e => {
+  if (!e.target.closest('input, textarea, select')) e.preventDefault();
+});
+document.addEventListener('keydown', e => {
+  const k = (e.key || '').toLowerCase();
+  const mod = e.metaKey || e.ctrlKey;
+  if (mod && ['a', 'c', 'x', 's', 'u', 'p'].includes(k)) {
+    if (!e.target.closest('input, textarea, select')) e.preventDefault();
+  }
+});

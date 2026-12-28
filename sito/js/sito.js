@@ -123,3 +123,61 @@ document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date
   });
   f.addEventListener('input', e => e.target.classList.remove('invalid'));
 })();
+
+
+/* ===================== INTERVISTE: 3 righe che scorrono ===================== */
+(function(){
+  const righe = document.querySelectorAll('.imarq-track[data-row]');
+  if (!righe.length || typeof INTERVISTE === 'undefined') return;
+  const base = document.documentElement.dataset.base || '';
+
+  const card = ([titolo, chi, thumb, vid]) => {
+    const shot = thumb
+      ? `<img src="${base}img/interviste/${thumb}.jpg" alt="Intervista: ${chi.replace(/<[^>]+>/g,'')}" loading="lazy" width="760" height="428">`
+      : `<svg class="pattern"><rect width="100%" height="100%" fill="url(#dt)"/></svg>`;
+    const tag = vid ? 'a' : 'article';
+    const attr = vid ? ` href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener"` : '';
+    return `<${tag} class="icard"${attr}>
+      <div class="shot">${shot}${vid ? '<span class="pb"><svg><use href="#play"/></svg></span>' : ''}<span class="pill">Video</span></div>
+      <div class="body"><p class="claim">${titolo}</p><div class="who">${chi}</div></div>
+    </${tag}>`;
+  };
+
+  /* le 24 interviste, distribuite su 3 righe */
+  const gruppi = [[], [], []];
+  INTERVISTE.forEach((it, i) => gruppi[i % 3].push(it));
+
+  righe.forEach((track, i) => {
+    const html = gruppi[i].map(card).join('');
+    track.innerHTML = html + html;          /* duplicata per lo scorrimento infinito */
+  });
+})();
+
+
+/* ===================== RECENSIONI: due nastri che scorrono ===================== */
+(function(){
+  const nastri = document.querySelectorAll('.rmarq-track[data-rev]');
+  const griglie = document.querySelectorAll('.rgrid[data-rev]');
+  if (!nastri.length && !griglie.length) return;
+  const stelle = '<div class="tp-stars">' + '<i><svg><use href="#star"/></svg></i>'.repeat(5) + '</div>';
+
+  const card = ([testo, nome, data]) => `<div class="rcard">
+    ${stelle}
+    <p>«${testo}»</p>
+    <div class="tp-who"><b>${nome}</b>${data}</div>
+  </div>`;
+
+  griglie.forEach(g => {
+    const dati = g.dataset.rev === 'dealer' ? REC_DEALER : REC_PRIVATI;
+    if (typeof dati !== 'undefined') g.innerHTML = dati.map(card).join('');
+  });
+
+  nastri.forEach(track => {
+    const dati = track.dataset.rev === 'dealer' ? REC_DEALER : REC_PRIVATI;
+    if (typeof dati === 'undefined') return;
+    let html = dati.map(card).join('');
+    /* con poche recensioni la riga deve comunque coprire lo schermo */
+    while (html.length < 2600) html += html;
+    track.innerHTML = html + html;
+  });
+})();
