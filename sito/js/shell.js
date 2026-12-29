@@ -6,6 +6,8 @@
 
 const BASE = document.documentElement.dataset.base || '';
 const HERE = document.documentElement.dataset.page || '';
+/* il pulsante in alto porta al modulo in fondo alla home */
+const CTA = HERE === 'home' ? '#candidatura' : BASE + 'index.html#candidatura';
 
 const DEFS = `
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -48,7 +50,7 @@ ${DEFS}
     </nav>
     <div class="header-cta">
       <a class="nav-job${HERE === 'carriere' ? ' here' : ''}" href="${CARRIERE}">Lavora con noi</a>
-      <a class="btn btn-primary" href="${BASE}pagine/candidati.html">Verifica la tua zona <svg><use href="#arrow"/></svg></a>
+      <a class="btn btn-primary" href="${CTA}">Verifica la tua zona <svg><use href="#arrow"/></svg></a>
       <button class="burger" aria-label="Apri il menu"><i></i></button>
     </div>
   </div>
@@ -57,7 +59,7 @@ ${DEFS}
   <button class="close" aria-label="Chiudi">&times;</button>
   ${LINKS.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}
   <a href="${CARRIERE}">Lavora con noi</a>
-  <a href="${BASE}pagine/candidati.html" style="color:#FF3747">Verifica la tua zona →</a>
+  <a href="${CTA}" style="color:#FF3747">Verifica la tua zona →</a>
 </div>`);
 
 document.body.insertAdjacentHTML('beforeend', `
@@ -75,7 +77,7 @@ document.body.insertAdjacentHTML('beforeend', `
           <li><a href="${BASE}index.html#casistiche">Come compri oggi</a></li>
           <li><a href="${BASE}index.html#metodo">Il meccanismo in 4 step</a></li>
           <li><a href="${BASE}pagine/risultati.html">Risultati e casi studio</a></li>
-          <li><a href="${BASE}pagine/candidati.html">Esclusiva di zona</a></li>
+          <li><a href="${CTA}">Esclusiva di zona</a></li>
         </ul>
       </div>
       <div>
@@ -117,4 +119,27 @@ document.addEventListener('keydown', e => {
   if (mod && ['a', 'c', 'x', 's', 'u', 'p'].includes(k)) {
     if (!e.target.closest('input, textarea, select')) e.preventDefault();
   }
+});
+
+/* ---- l'ancora #candidatura va centrata anche quando si arriva da un'altra pagina ---- */
+addEventListener('load', () => {
+  const h = location.hash;
+  if (!h || h.length < 2) return;
+  const el = document.querySelector(h);
+  if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 120);
+});
+
+/* ---- salti lunghi (il pulsante in alto -> il modulo in fondo): niente 3 secondi di scorrimento ---- */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href*="#"]');
+  if (!a) return;
+  const url = new URL(a.href, location.href);
+  if (url.pathname !== location.pathname || !url.hash || url.hash.length < 2) return;
+  const el = document.querySelector(url.hash);
+  if (!el) return;
+  const d = Math.abs(el.getBoundingClientRect().top);
+  if (d < 2600) return;                      // vicino: resta lo scorrimento morbido
+  e.preventDefault();
+  el.scrollIntoView({ behavior: 'auto', block: 'start' });
+  history.replaceState(null, '', url.hash);
 });

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Risultati e casi studio — Motors Online</title>
 <meta name="description" content="Le interviste dei titolari di autosalone che lavorano con Motors Online: nome, azienda e numeri, dai primi 29 giorni ai due anni di collaborazione.">
-<link rel="stylesheet" href="../css/base.css?v=28dic-b">
-<link rel="stylesheet" href="../css/sito.css?v=28dic-b">
+<link rel="stylesheet" href="../css/base.css?v=29dic">
+<link rel="stylesheet" href="../css/sito.css?v=29dic">
 </head>
 <body>
 <main>
@@ -73,10 +73,10 @@
       dai primi 29 giorni ai due anni di collaborazione.
     </p>
 
-    <div class="results" id="lista-interviste"></div>
+    <div class="ivlist" id="lista-interviste"></div>
 
     <p class="tool-note" style="margin-top:20px">
-      ▸ Le card con copertina aprono l'intervista integrale sul canale YouTube di Motors Online.
+      ▸ Le interviste con copertina aprono l'intervista integrale sul canale YouTube di Motors Online.
       I titoli sono quelli già usati sul sito attuale. Per il sito definitivo conviene caricare i
       file su un hosting video dedicato, più veloce dell'embed YouTube.
     </p>
@@ -89,29 +89,31 @@
       <svg class="dots"><rect width="100%" height="100%" fill="url(#dt)"/></svg>
       <h2 class="h-md">Vuoi essere la prossima intervista?</h2>
       <p class="lead">Scopri se la zona del tuo autosalone è ancora disponibile.</p>
-      <div class="btn-row"><a class="btn btn-primary btn-lg" href="candidati.html">Verifica la tua zona <svg><use href="#arrow"/></svg></a></div>
+      <div class="btn-row"><a class="btn btn-primary btn-lg" href="../index.html#candidatura">Verifica la tua zona <svg><use href="#arrow"/></svg></a></div>
     </div>
   </div>
 </section>
 
 </main>
-<script src="../js/shell.js?v=28dic-b"></script>
-<script src="../js/dati.js?v=28dic-b"></script>
+<script src="../js/shell.js?v=29dic"></script>
+<script src="../js/dati.js?v=29dic"></script>
 <script>
 document.getElementById('lista-interviste').innerHTML = INTERVISTE.map(([titolo,chi,thumb,vid],i)=>{
+  const nome = chi.replace(/<[^>]+>/g,'').split('\u2014')[0].trim();
   const shot = thumb
     ? `<img src="../img/interviste/${thumb}.jpg" alt="Intervista: ${chi.replace(/<[^>]+>/g,'')}" loading="lazy" width="760" height="428">`
-    : `<svg class="pattern"><rect width="100%" height="100%" fill="url(#dt)"/></svg>`;
-  const tag = vid ? 'a' : 'article';
+    : `<span class="noshot"><img src="../img/logo-hero.png" alt="" aria-hidden="true"><em>${nome}</em></span>`;
+  const tag  = vid ? 'a' : 'article';
   const href = vid ? ` href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener"` : '';
-  return `<${tag} class="result reveal"${href} data-delay="${(i%3)*60}">
-  <div class="shot">${shot}<span class="pill">Video</span>${vid?'<span class="pb"><svg><use href="#play"/></svg></span>':''}</div>
-  <div class="body">
-    <p class="claim">${titolo}</p>
-    <div class="who">${chi}</div>
+  return `<${tag} class="ivrow reveal"${href} data-delay="40">
+  <div class="iv-body">
+    <h3 class="iv-claim">${titolo}</h3>
+    <p class="iv-who">${chi}</p>
+    <span class="iv-cta">${vid ? "Guarda l'intervista" : 'In arrivo'} <svg><use href="#arrow"/></svg></span>
   </div>
+  <div class="iv-shot${thumb ? '' : ' is-noshot'}">${shot}${vid?'<span class="pb"><svg><use href="#play"/></svg></span>':''}</div>
 </${tag}>`;}).join('');
 </script>
-<script src="../js/sito.js?v=28dic-b"></script>
+<script src="../js/sito.js?v=29dic"></script>
 </body>
 </html>

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motors Online — Acquista auto usate alle migliori condizioni di mercato</title>
 <meta name="description" content="Ti portiamo direttamente in sede clienti privati pronti a vendere la propria auto a prezzo da commerciante, già scremati e consapevoli. Senza aste online, senza stock di altri concessionari, senza importazione.">
-<link rel="stylesheet" href="css/base.css?v=28dic-b">
-<link rel="stylesheet" href="css/sito.css?v=28dic-b">
+<link rel="stylesheet" href="css/base.css?v=29dic">
+<link rel="stylesheet" href="css/sito.css?v=29dic">
 </head>
 <body>
 <main>
@@ -38,24 +38,29 @@
     </div>
   </div>
 
-  <div class="wrap hero-filmrow reveal" data-delay="220">
-    <div class="hero-video" id="video">
+</section>
+
+<!-- ============ VIDEO CORPORATE ============ -->
+<section class="filmsec on-dark" id="video">
+  <div class="wrap">
+    <p class="eyebrow reveal">Chi c'è dietro Motors Online</p>
+    <div class="hero-video reveal" data-delay="60">
       <div class="video-frame" data-video>
-        <video class="film" src="video/motors-online-43s.mp4" poster="video/poster.jpg?v=28dic-b"
+        <video class="film" src="video/motors-online-43s.mp4" poster="video/poster.jpg?v=29dic"
                preload="none" playsinline
                width="1600" height="900" aria-label="Video istituzionale Motors Online"></video>
         <div class="veil"></div>
         <button class="play" aria-label="Riproduci il video"><svg><use href="#play"/></svg></button>
         <div class="label">
-          <p><small>Video istituzionale</small>Chi c'è dietro Motors Online.</p>
+          <p><small>Video istituzionale</small>197 autosaloni, una filiera sola.</p>
           <span class="dur">0:43</span>
         </div>
       </div>
     </div>
-    <div class="hero-badge">
-      <b>197</b>
-      <span>autosaloni nella rete,<br>in tutta Italia</span>
-    </div>
+    <p class="tool-note center" style="margin-top:18px">
+      ▸ Montaggio provvisorio. Da rifare in chiave corporate, sul modello dell'ad di Fagiani
+      Consulting: servono gli spezzoni delle interviste e i casi studio.
+    </p>
   </div>
 </section>
 
@@ -294,10 +299,9 @@
 <section class="sec sec--alt sec--line" id="risultati">
   <div class="wrap">
     <p class="eyebrow reveal">Risultati e casi studio</p>
-    <h2 class="h-lg reveal" data-delay="60" style="max-width:26ch">
-      Lo stesso sistema, lo stesso canale di approvvigionamento, applicato su
-      <span class="accent">197 autosaloni</span> che in aggregato fanno acquistare oltre
-      <span class="accent">1.000 auto ogni singolo mese</span>.
+    <h2 class="h-lg reveal" data-delay="60" style="max-width:22ch">
+      Lo stesso sistema applicato su <span class="accent">197 autosaloni</span>, che in aggregato
+      acquistano oltre <span class="accent">1.000 auto ogni mese</span>.
     </h2>
     <p class="lead reveal" data-delay="110" style="max-width:58ch;margin-top:22px">
       Titolari e responsabili usato che hanno acceso Motors Online nel loro piazzale,
@@ -438,13 +442,7 @@
         </div>
         <div class="field">
           <label for="f-team">Quanti siete a lavorare nel tuo autosalone?</label>
-          <select id="f-team" name="team" required>
-            <option value="">Scegli…</option>
-            <option>Solo io</option>
-            <option>Da 2 a 4</option>
-            <option>Da 5 a 10</option>
-            <option>Più di 10</option>
-          </select>
+          <input id="f-team" name="team" type="text" placeholder="Io, un venditore e una persona in ufficio" required>
         </div>
         <label class="check">
           <input type="checkbox" name="privacy" required>
@@ -458,7 +456,7 @@
 
   <div class="wrap">
     <p class="tool-note center" style="margin-top:24px">
-      ▸ Le domande sono quelle del modulo attuale, tolta quella sui soci. Il modulo funziona lato
+      ▸ Le domande sono quelle del modulo attuale, tolta quella sui soci e con la domanda sul team lasciata aperta. Il modulo funziona lato
       pagina ma non è collegato: in produzione scrive nel gestionale e fa partire la notifica al
       reparto setting.
     </p>
@@ -467,8 +465,8 @@
 
 </main>
 
-<script src="js/shell.js?v=28dic-b"></script>
-<script src="js/dati.js?v=28dic-b"></script>
-<script src="js/sito.js?v=28dic-b"></script>
+<script src="js/shell.js?v=29dic"></script>
+<script src="js/dati.js?v=29dic"></script>
+<script src="js/sito.js?v=29dic"></script>
 </body>
 </html>
