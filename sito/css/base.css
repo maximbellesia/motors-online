@@ -45,7 +45,7 @@
   --r-lg:       20px;
   --r-xl:       28px;
 
-  --sp-section: clamp(76px, 9vw, 136px);
+  --sp-section: clamp(54px, 6vw, 92px);
   --ease:       cubic-bezier(.22,.61,.36,1);
 }
 
@@ -156,7 +156,7 @@ h1,h2,h3,h4,.display{
 .wrap-narrow{ width:min(100% - 48px, var(--max-narrow)); margin-inline:auto; }
 section{ position:relative; }
 .sec{ padding-block:var(--sp-section); }
-.sec-tight{ padding-block:clamp(52px,6vw,86px); }
+.sec-tight{ padding-block:clamp(40px,4.4vw,62px); }
 
 /* alternanza delle superfici */
 .sec--alt{ background:var(--bg-2); }

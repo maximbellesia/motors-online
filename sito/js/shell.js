@@ -99,7 +99,7 @@ document.body.insertAdjacentHTML('beforeend', `
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© <span data-year></span> Motors Online — ragione sociale e P. IVA da confermare</span>
+      <span>© <span data-year></span> Motors Online. Tutti i diritti riservati.</span>
       <span>info@motorsonlinemarketing.it · +39 06 64673489</span>
       <span>Privacy · Cookie</span>
     </div>

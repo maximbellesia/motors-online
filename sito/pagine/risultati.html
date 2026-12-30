@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Risultati e casi studio — Motors Online</title>
 <meta name="description" content="Le interviste dei titolari di autosalone che lavorano con Motors Online: nome, azienda e numeri, dai primi 29 giorni ai due anni di collaborazione.">
-<link rel="stylesheet" href="../css/base.css?v=29dic">
-<link rel="stylesheet" href="../css/sito.css?v=29dic">
+<link rel="stylesheet" href="../css/base.css?v=30dic">
+<link rel="stylesheet" href="../css/sito.css?v=30dic">
 </head>
 <body>
 <main>
@@ -75,11 +75,6 @@
 
     <div class="ivlist" id="lista-interviste"></div>
 
-    <p class="tool-note" style="margin-top:20px">
-      ▸ Le interviste con copertina aprono l'intervista integrale sul canale YouTube di Motors Online.
-      I titoli sono quelli già usati sul sito attuale. Per il sito definitivo conviene caricare i
-      file su un hosting video dedicato, più veloce dell'embed YouTube.
-    </p>
   </div>
 </section>
 
@@ -95,8 +90,8 @@
 </section>
 
 </main>
-<script src="../js/shell.js?v=29dic"></script>
-<script src="../js/dati.js?v=29dic"></script>
+<script src="../js/shell.js?v=30dic"></script>
+<script src="../js/dati.js?v=30dic"></script>
 <script>
 document.getElementById('lista-interviste').innerHTML = INTERVISTE.map(([titolo,chi,thumb,vid],i)=>{
   const nome = chi.replace(/<[^>]+>/g,'').split('\u2014')[0].trim();
@@ -114,6 +109,6 @@ document.getElementById('lista-interviste').innerHTML = INTERVISTE.map(([titolo,
   <div class="iv-shot${thumb ? '' : ' is-noshot'}">${shot}${vid?'<span class="pb"><svg><use href="#play"/></svg></span>':''}</div>
 </${tag}>`;}).join('');
 </script>
-<script src="../js/sito.js?v=29dic"></script>
+<script src="../js/sito.js?v=30dic"></script>
 </body>
 </html>
